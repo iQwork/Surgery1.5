@@ -248,7 +248,28 @@ function mountTopicAudioPlayer(articleEl, topic) {
   segWrap.prepend(fxCanvas);
 
   const syncCfg = topic.audioSync || {};
-  const hasAudioSrc = Boolean(syncCfg.src || syncCfg.srcFallback);
+  const audioCandidates = (() => {
+    const rawList = [syncCfg.src, syncCfg.srcFallback].filter(Boolean);
+    const out = [];
+    const seen = new Set();
+    const pushCand = (url) => {
+      if (!url || seen.has(url)) return;
+      seen.add(url);
+      const lower = url.toLowerCase();
+      const type = lower.endsWith(".aac") ? "audio/aac" : lower.endsWith(".mp3") ? "audio/mpeg" : "audio/mp4";
+      out.push({ url, type });
+    };
+    rawList.forEach(pushCand);
+    rawList.forEach((raw) => {
+      const fileName = String(raw).split("/").pop();
+      if (!fileName) return;
+      pushCand(`./src/assets/audio/${fileName}`);
+      pushCand(`./assets/aistudio/${fileName}`);
+      pushCand(`./public/assets/aistudio/${fileName}`);
+    });
+    return out;
+  })();
+  const hasAudioSrc = audioCandidates.length > 0;
   const peaks = Array.isArray(syncCfg.peaks) && syncCfg.peaks.length ? syncCfg.peaks : new Array(96).fill(0.42);
   const chapters = Array.isArray(syncCfg.chapters) ? syncCfg.chapters : [];
   const cues = Array.isArray(syncCfg.cues) ? syncCfg.cues : [];
@@ -258,13 +279,10 @@ function mountTopicAudioPlayer(articleEl, topic) {
   playerEl.className = "aud-player";
   playerEl.setAttribute("aria-label", "المشغل الصوتي التفاعلي للموضوع");
 
-  const sourcesHtml = [
-    syncCfg.src ? `<source src="${syncCfg.src}" type="audio/mp4">` : "",
-    syncCfg.srcFallback ? `<source src="${syncCfg.srcFallback}" type="audio/aac">` : ""
-  ].join("");
+  const sourcesHtml = audioCandidates.map((c) => `<source src="${c.url}" type="${c.type}">`).join("");
 
   playerEl.innerHTML = `
-    <audio preload="metadata" class="hidden" data-aud-el>${sourcesHtml}</audio>
+    <audio preload="metadata" playsinline style="display:none" data-aud-el>${sourcesHtml}</audio>
     <div class="aud-top-row">
       <div class="aud-play-group">
         <button type="button" class="aud-play-btn" data-aud-play>
@@ -423,6 +441,8 @@ function mountTopicAudioPlayer(articleEl, topic) {
     pendingEnCandidate: [],
     lastTapTimer: 0,
     tappedWordEl: null,
+    pendingSeekSec: null,
+    candidateIdx: 0,
     // Mic internals
     mediaStream: null,
     audioCtx: null,
@@ -485,17 +505,42 @@ function mountTopicAudioPlayer(articleEl, topic) {
       syncMiniDockUI(inst);
       return;
     }
-    try {
-      audioEl.playbackRate = inst.speed;
-      await audioEl.play();
+    const markPlaying = () => {
       inst.isPlaying = true;
       playDot?.classList.add("playing");
       if (playIcon) playIcon.textContent = "❚❚";
       if (playLbl) playLbl.textContent = "إيقاف مؤقت";
       playBtn?.classList.add("playing");
       syncMiniDockUI(inst);
+    };
+    try {
+      audioEl.playbackRate = inst.speed;
+      if (audioEl.networkState === 3 || audioEl.error) {
+        throw new Error("no-source");
+      }
+      await audioEl.play();
+      markPlaying();
     } catch {
-      showAudioToast("تعذر تشغيل الملف الصوتي");
+      // Auto-recover by trying alternative path/format candidates (e.g. GitHub Pages root vs dist)
+      let recovered = false;
+      for (let i = 0; i < audioCandidates.length; i++) {
+        const cand = audioCandidates[i];
+        if (audioEl.currentSrc && audioEl.currentSrc.endsWith(cand.url.replace(/^\.\//, "")) && !audioEl.error) continue;
+        try {
+          audioEl.src = cand.url;
+          audioEl.load();
+          audioEl.playbackRate = inst.speed;
+          await audioEl.play();
+          recovered = true;
+          break;
+        } catch {
+        }
+      }
+      if (recovered) {
+        markPlaying();
+      } else {
+        showAudioToast("تعذر تشغيل الملف الصوتي");
+      }
     }
   };
 
@@ -518,7 +563,12 @@ function mountTopicAudioPlayer(articleEl, topic) {
     const dur = Math.max(1, inst.duration);
     const clamped = Math.max(0, Math.min(dur, sec));
     if (hasAudioSrc) {
-      audioEl.currentTime = clamped;
+      if (audioEl.readyState >= 1) {
+        audioEl.currentTime = clamped;
+        inst.pendingSeekSec = null;
+      } else {
+        inst.pendingSeekSec = clamped;
+      }
     }
     updateTimeProgressUI(clamped, dur);
     if (forcePlay && hasAudioSrc && !inst.isPlaying) {
@@ -591,15 +641,23 @@ function mountTopicAudioPlayer(articleEl, topic) {
   });
 
   // Audio events
-  audioEl.addEventListener("loadedmetadata", () => {
+  const applyPendingSeek = () => {
     if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
       inst.duration = audioEl.duration;
-      updateTimeProgressUI(audioEl.currentTime || 0, inst.duration);
     }
-  });
+    if (typeof inst.pendingSeekSec === "number" && audioEl.readyState >= 1) {
+      const target = Math.max(0, Math.min(inst.duration || fallbackDur, inst.pendingSeekSec));
+      inst.pendingSeekSec = null;
+      audioEl.currentTime = target;
+    }
+    updateTimeProgressUI(audioEl.currentTime || 0, inst.duration);
+  };
+  audioEl.addEventListener("loadedmetadata", applyPendingSeek);
+  audioEl.addEventListener("canplay", applyPendingSeek);
   audioEl.addEventListener("ended", () => {
     inst.pause();
     inst.activeCueId = null;
+    inst.activeCuePhase = null;
     clearCueWordHighlights();
   });
 
