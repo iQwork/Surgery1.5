@@ -282,23 +282,7 @@ function highlightTopicTextByKeywords(topicId, keywords) {
   }
 }
 const activeInstances = [];
-const studioControllers = /* @__PURE__ */ new Map();
-function getStudioController(topicId) {
-  return studioControllers.get(topicId) || null;
-}
-function syncStudioToAudio(topicId, scIdx, partKey) {
-  const ctrl = studioControllers.get(topicId);
-  if (!ctrl) return false;
-  if (typeof scIdx === "number" && Number.isFinite(scIdx)) {
-    ctrl.switchScenario(scIdx, { preserveAudio: true });
-  }
-  if (partKey) {
-    ctrl.selectTarget(partKey, false);
-  }
-  return true;
-}
 function cleanupAllStudios() {
-  studioControllers.clear();
   while (activeInstances.length) {
     const inst = activeInstances.pop();
     try {
@@ -334,6 +318,8 @@ function mountMediaStudio(stageEl, topic) {
   let rafId = 0;
   const resolveAssetUrl = (u) => u.startsWith("/src/") ? `.${u}` : u;
   const resolvedImageUrl = resolveAssetUrl(spec.imageUrl);
+  const hasRealXray = Boolean(spec.supportsXray && spec.xrayImageUrl);
+  const resolvedXrayUrl = hasRealXray ? resolveAssetUrl(spec.xrayImageUrl) : "";
   const extraImgMap = {};
   if (spec.extraImages) {
     Object.entries(spec.extraImages).forEach(([key, url]) => {
@@ -349,9 +335,9 @@ function mountMediaStudio(stageEl, topic) {
     cy: targetFocus().cy,
     scale: targetFocus().scale * userZoom
   };
-  const xrayButtonsHtml = spec.supportsXray ? `
+  const xrayButtonsHtml = hasRealXray ? `
         <button type="button" class="sim-btn active" data-ms-mode="normal">طبيعي</button>
-        <button type="button" class="sim-btn xray-btn" data-ms-mode="xray">أشعة X-Ray</button>
+        <button type="button" class="sim-btn xray-btn" data-ms-mode="xray">أشعة X-Ray حقيقية</button>
         <button type="button" class="sim-btn" data-ms-split>تشريح ↔ أشعة</button>
       ` : "";
   stageEl.innerHTML = `
@@ -364,21 +350,20 @@ function mountMediaStudio(stageEl, topic) {
           referrerpolicy="no-referrer"
           draggable="false"
         />
-        ${spec.supportsXray ? `<img
-                src="${resolvedImageUrl}"
-                alt=""
-                aria-hidden="true"
-                class="ms-stage-img ms-split-xray-img"
+        ${hasRealXray ? `<img
+                src="${resolvedXrayUrl}"
+                alt="Real X-ray radiograph view"
+                class="ms-stage-img ms-real-xray-img"
                 data-ms-split-img
                 referrerpolicy="no-referrer"
                 draggable="false"
               />` : ""}
       </div>
-      ${spec.supportsXray ? `<div class="ms-xray-vignette" aria-hidden="true"></div>` : ""}
-      ${spec.supportsXray ? `<div class="ms-split-line hidden" data-ms-split-line>
-              <div class="ms-split-handle" title="اسحب للمقارنة بين التشريح والأشعة">↔</div>
-              <span class="ms-split-tag-l">تشريح</span>
-              <span class="ms-split-tag-r">أشعة X-Ray</span>
+      ${hasRealXray ? `<div class="ms-xray-vignette" aria-hidden="true"></div>` : ""}
+      ${hasRealXray ? `<div class="ms-split-line hidden" data-ms-split-line>
+              <div class="ms-split-handle" title="اسحب للمقارنة بين الصورة السريرية والأشعة الحقيقية">↔</div>
+              <span class="ms-split-tag-l">سريري</span>
+              <span class="ms-split-tag-r">أشعة حقيقية</span>
             </div>` : ""}
       <canvas class="ms-overlay-canvas" data-ms-canvas></canvas>
       <svg class="sim-3d-leaders" data-ms-leaders xmlns="http://www.w3.org/2000/svg"></svg>
@@ -560,16 +545,22 @@ function mountMediaStudio(stageEl, topic) {
     paramBadgeEl.className = `ms-physics-badge ${res.tone}`;
   }
   function setSplitActive(active) {
-    splitActive = spec.supportsXray ? active : false;
+    splitActive = hasRealXray ? active : false;
     splitBtn?.classList.toggle("active", splitActive);
     viewportEl.classList.toggle("split-active", splitActive);
     splitLineEl?.classList.toggle("hidden", !splitActive);
+    if (splitImgEl && !splitActive) {
+      splitImgEl.style.clipPath = "";
+    }
   }
   function setFilterMode(mode) {
     setSplitActive(false);
-    const effectiveMode = spec.supportsXray ? mode : "normal";
+    const effectiveMode = hasRealXray ? mode : "normal";
     filterMode = effectiveMode;
     viewportEl.classList.toggle("xray-active", effectiveMode === "xray");
+    if (splitImgEl) {
+      splitImgEl.style.clipPath = effectiveMode === "xray" ? "inset(0 0 0 0)" : "";
+    }
     stageEl.querySelectorAll("[data-ms-mode]").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-ms-mode") === effectiveMode);
     });
@@ -616,7 +607,7 @@ function mountMediaStudio(stageEl, topic) {
     stageEl.querySelectorAll("[data-ms-scenario]").forEach((btn, i) => {
       btn.classList.toggle("active", i === scenarioIdx);
     });
-    if (spec.supportsXray && sc.xraySuggested) setFilterMode("xray");
+    if (hasRealXray && sc.xraySuggested) setFilterMode("xray");
     else setFilterMode("normal");
     if (sc.highlightTargetId) selectTarget(sc.highlightTargetId);
     renderWalkthroughCards();
@@ -662,8 +653,14 @@ function mountMediaStudio(stageEl, topic) {
     viewportEl.classList.toggle("ms-labels-hidden", !labelsVisible);
     labelsBtn.textContent = labelsVisible ? "إخفاء التسميات" : "إظهار التسميات";
     labelsBtn.classList.toggle("active", !labelsVisible);
+    if (!labelsVisible) {
+      isHoveringGizmo = false;
+      leadersSvg.innerHTML = "";
+      activeCalloutEl.classList.add("hidden");
+      if (!loupeActive && !caliperActive) viewportEl.style.cursor = "default";
+    }
   });
-  if (spec.supportsXray) {
+  if (hasRealXray) {
     stageEl.querySelectorAll("[data-ms-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         setFilterMode(btn.getAttribute("data-ms-mode") || "normal");
@@ -825,7 +822,7 @@ function mountMediaStudio(stageEl, topic) {
     if (ev.target.closest(".sim-3d-pin")) return;
     const p = getRelPt(ev);
     const m = computeCameraMetrics();
-    if (spec.supportsXray && splitActive && Math.abs(p.x - splitRatio * m.vw) < 38) {
+    if (hasRealXray && splitActive && Math.abs(p.x - splitRatio * m.vw) < 38) {
       dragMode = "split";
       viewportEl.setPointerCapture(ev.pointerId);
       viewportEl.style.cursor = "ew-resize";
@@ -838,6 +835,7 @@ function mountMediaStudio(stageEl, topic) {
       return;
     }
     if (loupeActive) return;
+    if (!labelsVisible) return;
     const gNorm = getGizmoHandleNorm(spec.dragGizmo, paramVal);
     const gPx = m.toPx(gNorm.nx, gNorm.ny);
     const distToGizmo = Math.hypot(p.x - gPx.x, p.y - gPx.y);
@@ -857,9 +855,14 @@ function mountMediaStudio(stageEl, topic) {
       splitRatio = Math.max(0.08, Math.min(0.92, p.x / m.vw));
       return;
     }
-    if (dragMode === "gizmo") {
+    if (dragMode === "gizmo" && labelsVisible) {
       const norm = m.fromPx(p.x, p.y);
       applyGizmoValue(projectPointerToGizmo(spec.dragGizmo, norm.nx, norm.ny));
+      return;
+    }
+    if (!labelsVisible) {
+      isHoveringGizmo = false;
+      if (!loupeActive && !caliperActive) viewportEl.style.cursor = "default";
       return;
     }
     const gNorm = getGizmoHandleNorm(spec.dragGizmo, paramVal);
@@ -1049,14 +1052,15 @@ function mountMediaStudio(stageEl, topic) {
       hot ? "#FBBF24" : "#2DD4BF"
     );
     ctx.restore();
-    if (loupeActive && pointerPos && imgEl.complete && imgEl.naturalWidth > 0) {
+    const activeLoupeImg = hasRealXray && splitImgEl && (filterMode === "xray" || (splitActive && pointerPos && pointerPos.x >= splitRatio * m.vw)) && splitImgEl.complete && splitImgEl.naturalWidth > 0 ? splitImgEl : imgEl;
+    if (loupeActive && pointerPos && activeLoupeImg.complete && activeLoupeImg.naturalWidth > 0) {
       const r = m.vw < 640 ? 54 : 74;
       const zoomFactor = 2.5;
       const cx = pointerPos.x;
       const cy = pointerPos.y;
       const norm = m.fromPx(cx, cy);
-      const natW = imgEl.naturalWidth;
-      const natH = imgEl.naturalHeight;
+      const natW = activeLoupeImg.naturalWidth;
+      const natH = activeLoupeImg.naturalHeight;
       const sampleSpanX = r * 2 / (m.baseW * m.effScale * zoomFactor) * natW;
       const sampleSpanY = r * 2 / (m.baseH * m.effScale * zoomFactor) * natH;
       const sx = norm.nx * natW - sampleSpanX * 0.5;
@@ -1067,9 +1071,8 @@ function mountMediaStudio(stageEl, topic) {
       ctx.clip();
       ctx.fillStyle = "#061224";
       ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-      if (filterMode === "xray") ctx.filter = "grayscale(1) contrast(1.48) brightness(0.92)";
       ctx.drawImage(
-        imgEl,
+        activeLoupeImg,
         sx,
         sy,
         sampleSpanX,
@@ -1079,7 +1082,6 @@ function mountMediaStudio(stageEl, topic) {
         r * 2,
         r * 2
       );
-      ctx.filter = "none";
       ctx.strokeStyle = "rgba(45, 212, 191, 0.55)";
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -1100,7 +1102,7 @@ function mountMediaStudio(stageEl, topic) {
     }
   }
   function makeFrameHelpers(m) {
-    const modeFilterPrefix = filterMode === "xray" ? "grayscale(1) contrast(1.42) brightness(0.92)" : "";
+    const modeFilterPrefix = "";
     const joinFilters = (a, b) => {
       const parts = [a, b].filter((s) => Boolean(s && s.trim() && s !== "none"));
       return parts.length ? parts.join(" ") : "none";
@@ -1253,7 +1255,7 @@ function mountMediaStudio(stageEl, topic) {
     curCam.scale = lerp(curCam.scale, desiredScale, damp);
     const metrics = computeCameraMetrics();
     cameraEl.style.transform = `translate3d(${metrics.tx.toFixed(2)}px, ${metrics.ty.toFixed(2)}px, 0) scale(${metrics.effScale.toFixed(4)})`;
-    if (spec.supportsXray && splitActive && splitImgEl && splitLineEl) {
+    if (hasRealXray && splitActive && splitImgEl && splitLineEl) {
       const splitPxInCam = (splitRatio * metrics.vw - metrics.tx) / metrics.effScale;
       const clipPct = Math.max(0, Math.min(100, splitPxInCam / metrics.vw * 100));
       splitImgEl.style.clipPath = `inset(0 0 0 ${clipPct.toFixed(2)}%)`;
@@ -1271,27 +1273,30 @@ function mountMediaStudio(stageEl, topic) {
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, metrics.vw, metrics.vh);
-      const frameHelpers = makeFrameHelpers(metrics);
-      spec.drawOverlay(
-        ctx,
-        metrics.vw,
-        metrics.vh,
-        elapsed / dur,
-        {
-          tNorm: elapsed / dur,
-          elapsed,
-          duration: dur,
-          scenario: sc,
-          scenarioIdx,
-          activeTargetId,
-          xrayMode: filterMode === "xray",
-          scale: metrics.effScale,
-          paramVal
-        },
-        metrics.toPx,
-        frameHelpers
-      );
-      drawDiagnosticOverlays(ctx, metrics);
+      if (labelsVisible) {
+        const frameHelpers = makeFrameHelpers(metrics);
+        spec.drawOverlay(
+          ctx,
+          metrics.vw,
+          metrics.vh,
+          elapsed / dur,
+          {
+            tNorm: elapsed / dur,
+            elapsed,
+            duration: dur,
+            scenario: sc,
+            scenarioIdx,
+            activeTargetId,
+            xrayMode: filterMode === "xray",
+            splitMode: splitActive,
+            scale: metrics.effScale,
+            paramVal
+          },
+          metrics.toPx,
+          frameHelpers
+        );
+        drawDiagnosticOverlays(ctx, metrics);
+      }
       ctx.restore();
     }
     if (labelsVisible) {
@@ -1309,22 +1314,10 @@ function mountMediaStudio(stageEl, topic) {
   updateParamReadout();
   switchScenario(0);
   rafId = requestAnimationFrame(tick);
-  const controller = {
-    topicId: resolvedTopicId,
-    switchScenario: (idx) => switchScenario(idx),
-    selectTarget: (tid, fromUserClick = false) => selectTarget(tid, fromUserClick),
-    getState: () => ({ scenarioIdx, activeTargetId })
-  };
-  if (resolvedTopicId) {
-    studioControllers.set(resolvedTopicId, controller);
-  }
   activeInstances.push({
     destroy: () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
-      if (resolvedTopicId && studioControllers.get(resolvedTopicId) === controller) {
-        studioControllers.delete(resolvedTopicId);
-      }
     }
   });
 }
@@ -1332,8 +1325,6 @@ export {
   DRAW_HELPERS,
   TOPIC_STUDIOS,
   cleanupAllStudios,
-  getStudioController,
   highlightTopicTextByKeywords,
-  mountMediaStudio,
-  syncStudioToAudio
+  mountMediaStudio
 };

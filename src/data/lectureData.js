@@ -15,74 +15,24 @@ const ACADEMY_PAGES = [
         simTitle: "استوديو تشريحي تفاعلي (4 طبقات): مسببات إصابات الوجه والفكين وآلية الصدمة",
         segments: [
           {
-            enHtml: `<h4 data-en-cue="c0">MAXILLOFACIAL TRAUMA — Etiology:</h4>
+            enHtml: `<h4>MAXILLOFACIAL TRAUMA — Etiology:</h4>
             <ul>
-              <li><mark class="hl-exam" data-pair="1" data-en-cue="c1">Road traffic accidents (RTA): the most frequent causes of facial fractures.</mark></li>
-              <li><mark class="hl-class" data-pair="2" data-en-cue="c2">Assaults and interpersonal violence</mark></li>
-              <li><mark class="hl-class" data-pair="3" data-en-cue="c3">Fall</mark></li>
-              <li><mark class="hl-class" data-pair="4" data-en-cue="c4">Sport-related injuries.</mark></li>
-              <li><mark class="hl-class" data-pair="5" data-en-cue="c5">Work-related accidents</mark></li>
-              <li><mark class="hl-warn" data-pair="6" data-en-cue="c6">Gunshot or missile injuries; usually cause complex pattern of trauma characterized by bone and soft tissue loss and comminuted fractures of the facial bones.</mark></li>
+              <li><mark class="hl-exam" data-pair="1">Road traffic accidents (RTA): the most frequent causes of facial fractures.</mark></li>
+              <li><mark class="hl-class" data-pair="2">Assaults and interpersonal violence</mark></li>
+              <li><mark class="hl-class" data-pair="3">Fall</mark></li>
+              <li><mark class="hl-class" data-pair="4">Sport-related injuries.</mark></li>
+              <li><mark class="hl-class" data-pair="5">Work-related accidents</mark></li>
+              <li><mark class="hl-warn" data-pair="6">Gunshot or missile injuries; usually cause complex pattern of trauma characterized by bone and soft tissue loss and comminuted fractures of the facial bones.</mark></li>
             </ul>`,
-            iqHtml: `<span class="iq-speaker-label" data-cue="c0">يعني المسببات اللي تسوي عندنا إصابات بالوجه والفكين:</span>
-            <p data-cue="c1"><span data-aud-skip="1">1. </span><mark class="hl-exam" data-pair="1">يعني حوادث السير هي السبب الأكثر شيوعاً أكثر تكراراً وشيوعاً لكسور عظام الوجه</mark> يعني مثل واحد يسوق ولا سمح الله يسوي حوادث.</p>
-            <p data-cue="c2"><span data-aud-skip="1">2. </span><mark class="hl-class" data-pair="2">يعني الاعتداءات والعنف الشخصي والمشاجرات</mark> مثل واحد ينضرب بوكس أو أداة حادة على وجهه.</p>
-            <p data-cue="c3"><span data-aud-skip="1">3. </span><mark class="hl-class" data-pair="3">يعني السقوط من علو أو انزلاق</mark> خاصة عند الأطفال وكبار السن والعمال.</p>
-            <p data-cue="c4"><span data-aud-skip="1">4. </span><mark class="hl-class" data-pair="4">يعني الإصابات الرياضية</mark> مثل كرة القدم أو الملاكمة من واحد يضرب الثاني.</p>
-            <p data-cue="c5"><span data-aud-skip="1">5. </span><mark class="hl-class" data-pair="5">يعني حوادث العمل والمصانع والورش</mark> من توكع آلة حجمها يعني ثقيل على واحد أو يطفر جسم صلب بوجه العامل.</p>
-            <p data-cue="c6"><span data-aud-skip="1">6. </span><mark class="hl-warn" data-pair="6">يعني إصابات الطلق الناري أو المقذوفات أو الشظايا هاي بالعادة تسبب نمط إصابة معقد يتميز بفقدان العظم والأنسجة الرخوة وكسور مفتتة لعظام الوجه</mark> يعني مو خط كسر بسيط لا العظم يتفتت قطع هواي وياها يعني ضياع باللحم يصير بالجلد.</p>`
+            iqHtml: `<span class="iq-speaker-label">شوف دكتور هاي المحاضرة الأولى من جراحة الوجه والفكين (د. حسنين أحمد / المرحلة الخامسة جامعة بغداد) ونبدي بأسباب الإصابات (Etiology):</span>
+            <p>1. <mark class="hl-exam" data-pair="1">حوادث السير (Road traffic accidents - RTA) هي السبب الأكثر تكراراً وشيوعاً لكسور عظام الوجه</mark> تخيل واحد يطير راسه بالستيرن أو الجامة مال السيارة بحادث مروري هذا رقم واحد بالمسببات وبالامتحان يجيك MCQ مضمون.</p>
+            <p>2. <mark class="hl-class" data-pair="2">الاعتداءات والعنف الشخصي والمشاجرات (Assaults and interpersonal violence)</mark> مثل واحد ينضرب بوكس أو أداة حادة على وجهه.</p>
+            <p>3. <mark class="hl-class" data-pair="3">السقوط من علو أو الانزلاق (Fall)</mark> خاصة عند الأطفال وكبار السن أو العمال.</p>
+            <p>4. <mark class="hl-class" data-pair="4">الإصابات الرياضية (Sport-related injuries)</mark> مثل كرة القدم أو الملاكمة من يصطدمون سوية.</p>
+            <p>5. <mark class="hl-class" data-pair="5">حوادث العمل والمصانع والورش (Work-related accidents)</mark> من توكع آلة ثقيلة أو يطفر جسم صلب بوجه العامل.</p>
+            <p>6. <mark class="hl-warn" data-pair="6">إصابات الطلق الناري أو المقذوفات والشظايا (Gunshot or missile injuries) هاي بالعادة تسبب نمط إصابة معقد يتميز بفقدان بالعظم والأنسجة الرخوة (bone and soft tissue loss) وكسور مفتتة لعظام الوجه (comminuted fractures)</mark> يعني مو خط كسر بسيط لا العظم يتفتت قطع هواي وياها ضياع باللحم والجلد.</p>`
           }
         ],
-        audioSync: {
-          src: "./src/assets/audio/p1_t1.m4a",
-          srcFallback: "./src/assets/audio/p1_t1.aac",
-          title: "الشرح الصوتي: المسببات الرئيسية لإصابات وكسور الوجه والفكين",
-          duration: 104.62,
-          peaks: [0.45, 0.75, 0.72, 0.69, 0.79, 0.68, 0.63, 0.37, 0.72, 0.73, 0.7, 0.67, 0.74, 0.56, 0.7, 0.87, 0.71, 0.68, 0.88, 0.73, 0.77, 0.77, 0.62, 0.69, 0.91, 0.83, 0.65, 0.7, 0.73, 0.82, 0.66, 0.81, 0.82, 0.72, 0.6, 0.57, 0.8, 0.76, 0.68, 0.94, 0.84, 0.78, 0.36, 0.91, 0.72, 0.69, 0.98, 0.69, 0.85, 0.93, 0.88, 0.42, 0.88, 0.69, 0.61, 0.82, 0.86, 0.81, 0.88, 0.76, 0.89, 0.92, 0.84, 0.69, 0.61, 0.76, 0.81, 0.77, 0.71, 0.69, 0.76, 0.79, 0.7, 0.54, 0.82, 0.73, 0.47, 0.82, 0.78, 0.75, 0.75, 0.84, 0.77, 0.73, 0.81, 0.82, 0.71, 0.81, 0.82, 0.78, 0.8, 0.85, 0.97, 0.79, 0.92, 0.59],
-          chapters: [
-            { title: "1. حوادث السير والأسباب الخمسة الأولى (RTA)", start: 0, end: 70.0, scIdx: 0, partKey: "t1" },
-            { title: "2. الطلق الناري والكسور المفتتة", start: 70.0, end: 104.62, scIdx: 1, partKey: "t2" }
-          ],
-          cues: [
-            {
-              id: "c0", start: 0.93, end: 7.76, enStart: 0.93, enEnd: 3.52, iqStart: 3.86, iqEnd: 7.76,
-              enAnchors: [[0.93, 0], [2.45, 0.72], [3.52, 1]],
-              label: "MAXILLOFACIAL TRAUMA — Etiology"
-            },
-            {
-              id: "c1", start: 8.98, end: 24.95, enStart: 8.98, enEnd: 14.68, iqStart: 15.27, iqEnd: 24.95,
-              enAnchors: [[8.98, 0], [11.45, 0.4], [11.67, 0.4], [14.68, 1]],
-              iqAnchors: [[15.27, 0], [18.37, 0.34], [18.75, 0.34], [21.8, 0.68], [22.13, 0.68], [24.95, 1]],
-              label: "Road traffic accidents (RTA): الأكثر شيوعاً"
-            },
-            {
-              id: "c2", start: 26.06, end: 36.69, enStart: 26.06, enEnd: 28.75, iqStart: 29.8, iqEnd: 36.69,
-              iqAnchors: [[29.8, 0], [33.1, 0.52], [36.69, 1]],
-              label: "Assaults and interpersonal violence"
-            },
-            {
-              id: "c3", start: 37.61, end: 45.85, enStart: 37.61, enEnd: 38.53, iqStart: 39.02, iqEnd: 45.85,
-              iqAnchors: [[39.02, 0], [42.3, 0.44], [42.58, 0.44], [45.85, 1]],
-              label: "Fall — السقوط والانزلاق"
-            },
-            {
-              id: "c4", start: 46.74, end: 56.06, enStart: 46.74, enEnd: 49.12, iqStart: 49.66, iqEnd: 56.06,
-              iqAnchors: [[49.66, 0], [52.68, 0.67], [53.12, 0.67], [56.06, 1]],
-              label: "Sport-related injuries"
-            },
-            {
-              id: "c5", start: 56.58, end: 69.3, enStart: 56.58, enEnd: 58.82, iqStart: 59.13, iqEnd: 69.3,
-              iqAnchors: [[59.13, 0], [63.4, 0.44], [63.62, 0.44], [64.6, 0.54], [64.96, 0.54], [69.3, 1]],
-              label: "Work-related accidents"
-            },
-            {
-              id: "c6", start: 70.46, end: 104.02, enStart: 70.46, enEnd: 83.23, iqStart: 84.08, iqEnd: 104.02,
-              enAnchors: [[70.46, 0], [75.59, 0.45], [75.86, 0.45], [80.28, 0.83], [80.53, 0.83], [83.23, 1]],
-              iqAnchors: [[84.08, 0], [92.48, 0.53], [92.95, 0.53], [96.68, 0.65], [97.25, 0.65], [98.76, 0.74], [99.24, 0.74], [104.02, 1]],
-              label: "Gunshot or missile injuries: comminuted fractures"
-            }
-          ]
-        },
         helperNote: "ملاحظة امتحان مهمة: إذا سألك الأستاذ شنو أكثر سبب شيوعاً لكسور الوجه فالجواب المباشر هو Road traffic accidents (RTA) أما إذا وصفلك حالة بيها bone and soft tissue loss مع comminuted fractures فالجواب مباشرة هو Gunshot or missile injuries.",
         review: {
           simpleWay: "مريض اجانا للطوارئ بوجه مضروب لو مكسور لازم نسأل شنو السبب؟ عدنا 6 أسباب رئيسية أولها وأكثرها شيوعاً حوادث الطرق RTA وبعدها العركات والسقوط والرياضة وحوادث الشغل وأخطرها وأكثرها تعقيداً الطلق الناري والشظايا اللي تفتت العظم وتضيع الأنسجة الرخوة",
@@ -120,131 +70,39 @@ const ACADEMY_PAGES = [
         simTitle: "استوديو تشريحي تفاعلي (4 طبقات): تسلسل المسح الأولي والإنعاش ABCDE في ردهة الطوارئ",
         segments: [
           {
-            enHtml: `<h4 data-en-cue="c0">Advance Trauma Life Support</h4>
-            <p><mark class="hl-def" data-pair="1" data-en-cue="c1">The advanced trauma life support (ATLS) was developed by the American College of Surgeons Committee of Trauma to ensure a quick and efficient evaluation of the patient's injuries and almost-simultaneous lifesaving intervention.</mark> <mark class="hl-num" data-pair="2" data-en-cue="c2">System was created initially in the USA and rapidly taken up globally. At present, over 50 countries worldwide are actively providing the ATLS course to their physicians</mark></p>
-            <h4 data-en-cue="c3">The steps in the ATLS philosophy</h4>
+            enHtml: `<h4>Advance Trauma Life Support</h4>
+            <p><mark class="hl-def" data-pair="1">The advanced trauma life support (ATLS) was developed by the American College of Surgeons Committee of Trauma to ensure a quick and efficient evaluation of the patient's injuries and almost-simultaneous lifesaving intervention.</mark> <mark class="hl-num" data-pair="2">System was created initially in the USA and rapidly taken up globally. At present, over 50 countries worldwide are actively providing the ATLS course to their physicians</mark></p>
+            <h4>The steps in the ATLS philosophy</h4>
             <ul>
-              <li><mark class="hl-exam" data-pair="3"><span data-en-cue="c4">Primary survey with simultaneous resuscitation</span> <span data-en-cue="c5">– identify And treat what is killing the patient</span></mark></li>
-              <li><mark class="hl-class" data-pair="4" data-en-cue="c6">Secondary survey – proceed to identify all other injuries</mark></li>
-              <li><mark class="hl-func" data-pair="5" data-en-cue="c7">Definitive care – develop a definitive management plan</mark></li>
+              <li><mark class="hl-exam" data-pair="3">Primary survey with simultaneous resuscitation – identify And treat what is killing the patient</mark></li>
+              <li><mark class="hl-class" data-pair="4">Secondary survey – proceed to identify all other injuries</mark></li>
+              <li><mark class="hl-func" data-pair="5">Definitive care – develop a definitive management plan</mark></li>
             </ul>
-            <h4 data-en-cue="c8">PRIMARY SURVEY AND RESUSCITATION</h4>
-            <p><mark class="hl-def" data-pair="6" data-en-cue="c9">This is the heartbeat core of the ATLS system and constitutes the ABCDE of trauma care</mark></p>
+            <h4>PRIMARY SURVEY AND RESUSCITATION</h4>
+            <p><mark class="hl-def" data-pair="6">This is the heartbeat core of the ATLS system and constitutes the ABCDE of trauma care</mark></p>
             <ul>
-              <li><mark class="hl-exam" data-pair="7" data-en-cue="c10">A – Airway maintenance and cervical spine protection</mark></li>
-              <li><mark class="hl-func" data-pair="8" data-en-cue="c11">B – Breathing and ventilation</mark></li>
-              <li><mark class="hl-cause" data-pair="9" data-en-cue="c12">C – Circulation with hemorrhage control</mark></li>
-              <li><mark class="hl-class" data-pair="10" data-en-cue="c13">D – Disability: neurological status</mark></li>
-              <li><mark class="hl-func" data-pair="11" data-en-cue="c14">E – Exposure: completely undress the patient and assess for other injuries</mark></li>
+              <li><mark class="hl-exam" data-pair="7">A – Airway maintenance and cervical spine protection</mark></li>
+              <li><mark class="hl-func" data-pair="8">B – Breathing and ventilation</mark></li>
+              <li><mark class="hl-cause" data-pair="9">C – Circulation with hemorrhage control</mark></li>
+              <li><mark class="hl-class" data-pair="10">D – Disability: neurological status</mark></li>
+              <li><mark class="hl-func" data-pair="11">E – Exposure: completely undress the patient and assess for other injuries</mark></li>
             </ul>`,
-            iqHtml: `<span class="iq-speaker-label" data-cue="c0">نظام الدعم المتقدم لحياة المصابين ATLS:</span>
-            <p data-cue="c1"><mark class="hl-def" data-pair="1">يعني نظام الدعم المتقدم لحياة المصابين اللي هو اختصار ATLS طورته لجنة اسمها لجنة الصدمات بكلية الجراحين الأمريكية حتى تضمن تقييم سريع وكفوء لإصابات المريض مع تدخل فوري منقذ للحياة بنفس اللحظة تقريباً</mark> يعني مو تفحص ساعة وبعدين تعالج لا تفحص وتعالج بنفس الوقت.</p>
-            <p data-cue="c2"><mark class="hl-num" data-pair="2">يعني هذا النظام بالبداية سووه بأمريكا وانتشر بسرعة عالمية وحالياً أكثر من 50 دولة بالعالم جاي تقدم دورة كورس الأطباء بشكل فعال حتى يسووه</mark>.</p>
-            <span class="iq-speaker-label" data-cue="c3">يعني إن شاء الله تعالى نبدي بهالخطوات:</span>
-            <p data-cue="c4"><span data-aud-skip="1">■ </span><mark class="hl-exam" data-pair="3">يعني المسح الأولي مع الإنعاش المتزامن</mark></p>
-            <p data-cue="c5"><mark class="hl-exam" data-pair="3">معناها تكشف وتعالج الشي اللي جاي يقتل المريض هسه حالاً</mark> مو تعوفه يعني تعرف السبب وتعوفه يتنفس مثلاً يعني عنده مشكلة بالتنفس وأنت تفحصه وتعوفه وتروح تخيط مثل جرح ثاني بالوجنة.</p>
-            <p data-cue="c6"><span data-aud-skip="1">■ </span><mark class="hl-class" data-pair="4">يعني المسح الثانوي بعد ما يستقر المريض تكمل وتفحص حتى تحدد باقي الإصابات كلها من الراس للرجل</mark>.</p>
-            <p data-cue="c7"><span data-aud-skip="1">■ </span><mark class="hl-func" data-pair="5">يعني الرعاية النهائية تخلي خطة علاج نهائية ومتكاملة لإصابات المريض</mark>.</p>
-            <span class="iq-speaker-label" data-cue="c8">يعني المسح الأولي والإنعاش:</span>
-            <p data-cue="c9"><mark class="hl-def" data-pair="6">يعني هذن الخطوتين هذا هو القلب النابض لهذا النظام وشكل حروف الـ ABCDE لرعاية الإصابات</mark> وبالترتيب التالي:</p>
-            <p data-cue="c10"><mark class="hl-exam" data-pair="7">يعني الحفاظ على مجرى الهواء وحماية الفقرات العنقية</mark> بس دير بالك هو مو بس مجرى الهواء لا وياها حماية الرقبة بنفس الحرف مكتوب cervical spine protection.</p>
-            <p data-cue="c11"><mark class="hl-func" data-pair="8">يعني التنفس والتهوية</mark> نتأكد الرئة جاي يدخللها هوا ويطلع.</p>
-            <p data-cue="c12"><mark class="hl-cause" data-pair="9">يعني الدورة الدموية والسيطرة على النزف</mark> نوكف النزيف ونعوض السوائل والدم.</p>
-            <p data-cue="c13"><mark class="hl-class" data-pair="10">يعني العجز أو الحالة العصبية</mark> نشوف وعي المريض وحدقة العين مالته.</p>
-            <p data-cue="c14"><mark class="hl-func" data-pair="11">الترجمة الحرفية مالتها إنه التعرض والكشف الكامل</mark> يعني ننزع ملابس هذا المريض ونزحها بالكامل حتى ما نفوت أي إصابة مخفية جوا الملابس يعني مثلاً مضروب مثلاً برجله بالفخذ أماكن معينة ثانية فنجرده من ملابسه بالكامل.</p>`
+            iqHtml: `<span class="iq-speaker-label">هسه نجي لصلب الموضوع وهو نظام الـ ATLS اللي أنقذ ملايين المصابين بالعالم:</span>
+            <p><mark class="hl-def" data-pair="1">نظام الدعم المتقدم لحياة المصابين (ATLS) طورته لجنة الصدمات بكلية الجراحين الأمريكية (American College of Surgeons Committee of Trauma) حتى تضمن تقييم سريع وكفوء لإصابات المريض مع تدخل فوري منقذ للحياة بنفس اللحظة تقريباً</mark> يعني مو تفحص ساعة وبعدين تعالج لا تفحص وتعالج القاتل بنفس الوقت!</p>
+            <p><mark class="hl-num" data-pair="2">هذا النظام انخلق بالبداية بأمريكا (USA) وانتشر بسرعة عالمياً وحالياً أكثر من 50 دولة بالعالم جاي تقدم دورة الـ ATLS بشكل فعّال لأطبائها</mark>.</p>
+            <span class="iq-speaker-label">خطوات فلسفة الـ ATLS الثلاثة (Steps in the ATLS philosophy):</span>
+            <p>■ <mark class="hl-exam" data-pair="3">المسح الأولي مع الإنعاش المتزامن (Primary survey with simultaneous resuscitation) معناها تكشف وتعالج الشي اللي جاي يكتل المريض هسه حالاً</mark> (مو تعوف التنفس وتروح تخيط جرح بالوجنة!).</p>
+            <p>■ <mark class="hl-class" data-pair="4">المسح الثانوي (Secondary survey) بعد ما يستقر المريض تكمل وتفحص حتى تحدد باقي الإصابات كلها من الراس للرجل</mark>.</p>
+            <p>■ <mark class="hl-func" data-pair="5">الرعاية النهائية (Definitive care) تخلي خطة علاج نهائية ومتكاملة لإصابات المريض</mark>.</p>
+            <span class="iq-speaker-label">المسح الأولي والإنعاش (PRIMARY SURVEY AND RESUSCITATION):</span>
+            <p><mark class="hl-def" data-pair="6">هذا هو القلب النابض لنظام الـ ATLS ويشكل حروف الـ ABCDE لرعاية الإصابات</mark> بالترتيب الصارم الآتي:</p>
+            <p><mark class="hl-exam" data-pair="7">A – الحفاظ على مجرى الهواء وحماية الفقرات العنقية (Airway maintenance and cervical spine protection)</mark> دير بالك مو بس مجرى الهواء لا وياها حماية الرقبة بنفس الحرف.</p>
+            <p><mark class="hl-func" data-pair="8">B – التنفس والتهوية (Breathing and ventilation)</mark> نتأكد الرئة جاي يدخللها هوا ويطلع.</p>
+            <p><mark class="hl-cause" data-pair="9">C – الدورة الدموية والسيطرة على النزف (Circulation with hemorrhage control)</mark> نوكف النزيف ونعوض السوائل والدم.</p>
+            <p><mark class="hl-class" data-pair="10">D – العجز أو الحالة العصبية (Disability: neurological status)</mark> نشوف وعي المريض وحدقة عينه.</p>
+            <p><mark class="hl-func" data-pair="11">E – التعرض والكشف الكامل (Exposure: completely undress the patient and assess for other injuries)</mark> ننزع ملابس المريض بالكامل حتى ما نفوت أي إصابة مخفية تحت الملابس.</p>`
           }
         ],
-        audioSync: {
-          src: "./src/assets/audio/p1_t2.m4a",
-          srcFallback: "./src/assets/audio/p1_t2.aac",
-          title: "الشرح الصوتي: نظام الدعم المتقدم ATLS وفلسفة ABCDE",
-          duration: 272.62,
-          peaks: [0.77, 0.66, 0.79, 0.81, 0.74, 0.84, 0.8, 0.82, 0.82, 0.82, 0.9, 0.89, 0.84, 0.9, 0.91, 0.86, 0.92, 0.67, 0.82, 0.77, 0.8, 0.84, 0.82, 0.75, 0.98, 0.84, 0.85, 0.88, 0.84, 0.76, 0.75, 0.77, 0.84, 0.65, 0.87, 0.68, 0.75, 0.82, 0.85, 0.86, 0.8, 0.76, 0.68, 0.84, 0.88, 0.76, 0.72, 0.71, 0.78, 0.72, 0.76, 0.74, 0.71, 0.38, 0.74, 0.68, 0.68, 0.72, 0.83, 0.8, 0.81, 0.85, 0.85, 0.79, 0.8, 0.84, 0.8, 0.76, 0.89, 0.64, 0.7, 0.77, 0.85, 0.72, 0.69, 0.77, 0.74, 0.82, 0.77, 0.72, 0.74, 0.66, 0.81, 0.72, 0.86, 0.84, 0.71, 0.78, 0.83, 0.83, 0.88, 0.83, 0.91, 0.86, 0.83, 0.82],
-          chapters: [
-            { title: "1. تعريف ATLS وفلسفة الخطوات + A و B", start: 0, end: 222.5, scIdx: 0, partKey: "t1" },
-            { title: "2. التدرج إلى C و D و E", start: 222.5, end: 272.62, scIdx: 1, partKey: "t3" }
-          ],
-          cues: [
-            {
-              id: "c0", start: 0.6, end: 3.13, enStart: 0.6, enEnd: 3.13, iqStart: null, iqEnd: null,
-              label: "Advance Trauma Life Support"
-            },
-            {
-              id: "c1", start: 4.0, end: 43.03, enStart: 4.0, enEnd: 22.17, iqStart: 23.39, iqEnd: 43.03,
-              enAnchors: [[4.0, 0], [7.64, 0.17], [7.99, 0.17], [11.31, 0.38], [11.94, 0.38], [18.0, 0.76], [18.2, 0.76], [22.17, 1]],
-              iqAnchors: [[23.39, 0], [27.04, 0.21], [27.5, 0.21], [34.48, 0.42], [34.99, 0.42], [38.76, 0.62], [39.09, 0.62], [40.4, 0.78], [40.6, 0.78], [43.03, 1]],
-              label: "ATLS: تعريف اللجنة والهدف السريع"
-            },
-            {
-              id: "c2", start: 44.14, end: 81.94, enStart: 44.14, enEnd: 67.31, iqStart: 68.04, iqEnd: 81.94,
-              enAnchors: [[44.14, 0], [49.7, 0.41], [50.74, 0.41], [57.0, 0.66], [57.24, 0.66], [59.7, 0.73], [60.1, 0.73], [67.31, 1]],
-              iqAnchors: [[68.04, 0], [71.37, 0.28], [71.8, 0.28], [74.76, 0.43], [75.0, 0.43], [78.8, 0.65], [79.35, 0.65], [81.94, 1]],
-              label: "USA & over 50 countries worldwide"
-            },
-            {
-              id: "c3", start: 83.04, end: 89.93, enStart: 83.04, enEnd: 86.92, iqStart: 87.36, iqEnd: 89.93,
-              label: "The steps in the ATLS philosophy"
-            },
-            {
-              id: "c4", start: 91.46, end: 100.06, enStart: 91.46, enEnd: 95.36, iqStart: 96.37, iqEnd: 100.06,
-              enAnchors: [[91.46, 0], [92.95, 0.36], [93.18, 0.36], [95.36, 1]],
-              label: "Primary survey with simultaneous resuscitation"
-            },
-            {
-              id: "c5", start: 101.16, end: 120.41, enStart: 101.16, enEnd: 104.68, iqStart: 105.44, iqEnd: 120.41,
-              iqAnchors: [[105.44, 0], [109.57, 0.32], [109.84, 0.32], [111.66, 0.47], [112.14, 0.47], [115.04, 0.72], [115.27, 0.72], [120.41, 1]],
-              label: "Identify and treat what is killing the patient"
-            },
-            {
-              id: "c6", start: 122.12, end: 141.1, enStart: 122.12, enEnd: 128.07, iqStart: 129.07, iqEnd: 141.1,
-              enAnchors: [[122.12, 0], [124.79, 0.3], [125.2, 0.3], [128.07, 1]],
-              iqAnchors: [[129.07, 0], [132.28, 0.42], [132.75, 0.42], [136.22, 0.58], [136.5, 0.58], [141.1, 1]],
-              label: "Secondary survey: all other injuries"
-            },
-            {
-              id: "c7", start: 142.41, end: 159.52, enStart: 142.41, enEnd: 150.49, iqStart: 153.26, iqEnd: 159.52,
-              enAnchors: [[142.41, 0], [144.73, 0.3], [145.02, 0.3], [146.98, 0.48], [148.63, 0.48], [150.49, 1]],
-              iqAnchors: [[153.26, 0], [158.29, 0.84], [158.53, 0.84], [159.52, 1]],
-              label: "Definitive care plan"
-            },
-            {
-              id: "c8", start: 160.73, end: 166.86, enStart: 160.73, enEnd: 163.58, iqStart: 164.54, iqEnd: 166.86,
-              label: "PRIMARY SURVEY AND RESUSCITATION"
-            },
-            {
-              id: "c9", start: 168.01, end: 191.33, enStart: 168.01, enEnd: 175.26, iqStart: 175.6, iqEnd: 191.33,
-              enAnchors: [[168.01, 0], [169.04, 0.08], [169.53, 0.08], [175.26, 1]],
-              iqAnchors: [[175.6, 0], [178.22, 0.21], [179.31, 0.21], [181.88, 0.52], [182.76, 0.52], [187.92, 0.84], [188.16, 0.84], [191.33, 1]],
-              label: "Heartbeat core: ABCDE of trauma care"
-            },
-            {
-              id: "c10", start: 192.7, end: 212.76, enStart: 192.7, enEnd: 196.96, iqStart: 198.21, iqEnd: 212.76,
-              enAnchors: [[192.7, 0], [194.12, 0.42], [194.62, 0.42], [196.96, 1]],
-              iqAnchors: [[198.21, 0], [202.5, 0.34], [203.7, 0.34], [206.46, 0.57], [206.87, 0.57], [209.59, 0.78], [210.08, 0.78], [212.76, 1]],
-              label: "A – Airway & cervical spine protection"
-            },
-            {
-              id: "c11", start: 213.43, end: 221.45, enStart: 213.43, enEnd: 215.82, iqStart: 216.79, iqEnd: 221.45,
-              enAnchors: [[213.43, 0], [214.7, 0.45], [214.93, 0.45], [215.82, 1]],
-              label: "B – Breathing and ventilation"
-            },
-            {
-              id: "c12", start: 222.92, end: 232.14, enStart: 222.92, enEnd: 225.61, iqStart: 226.66, iqEnd: 232.14,
-              label: "C – Circulation with hemorrhage control"
-            },
-            {
-              id: "c13", start: 233.25, end: 243.69, enStart: 233.25, enEnd: 235.8, iqStart: 237.5, iqEnd: 243.69,
-              iqAnchors: [[237.5, 0], [240.31, 0.44], [240.59, 0.44], [243.69, 1]],
-              label: "D – Disability: neurological status"
-            },
-            {
-              id: "c14", start: 245.3, end: 271.49, enStart: 245.3, enEnd: 251.09, iqStart: 252.15, iqEnd: 271.49,
-              enAnchors: [[245.3, 0], [246.12, 0.16], [246.84, 0.16], [251.09, 1]],
-              iqAnchors: [[252.15, 0], [255.45, 0.24], [255.99, 0.24], [260.5, 0.46], [260.94, 0.46], [265.58, 0.67], [266.08, 0.67], [269.46, 0.88], [269.87, 0.88], [271.49, 1]],
-              label: "E – Exposure: completely undress & assess"
-            }
-          ]
-        },
         helperNote: "ركز على الترتيب: بالـ Primary survey نمشي بالـ ABCDE بالسرى لأن انسداد الـ Airway يكتل قبل مشاكل التنفس (B) ومشاكل الـ B تكتل قبل النزيف (C) وهكذا. ولا تنسى إن حرف A يشمل شغلتين: Airway + Cervical spine protection.",
         review: {
           simpleWay: "الـ ATLS طورته American College of Surgeons Committee of Trauma بالـ USA وهسه موجود بأكثر من 50 دولة وفكرته بسيطة: لا تتأخر على القاتل! تبدي بـ Primary survey تعالج بيه اللي يكتل المريض بترتيب ABCDE وبعدين Secondary survey لباقي الإصابات وبعدين Definitive care للخطة النهائية",
@@ -1355,171 +1213,6 @@ const PAGE_REVIEWS = {
     ]
   }
 };
-
-const TOPIC_CHAPTER_DEFAULTS = {
-  "p1-t1": [
-    { title: "1. حوادث السير (الأكثر شيوعاً RTA)", scIdx: 0, partKey: "t1" },
-    { title: "2. الطلق الناري والكسور المفتتة", scIdx: 1, partKey: "t2" }
-  ],
-  "p1-t2": [
-    { title: "1. الأولوية الأولى: A ثم B", scIdx: 0, partKey: "t1" },
-    { title: "2. التدرج إلى C و D و E", scIdx: 1, partKey: "t3" }
-  ],
-  "p2-t1": [
-    { title: "1. التثبيت بالوضع المحايد ومراقبة الوعي", scIdx: 0, partKey: "t1" },
-    { title: "2. أشعة الفقرات السبع + الصدرية الأولى T1", scIdx: 1, partKey: "t4" }
-  ],
-  "p2-t2": [
-    { title: "1. مناورة Jaw Thrust وتنظيف التجويف الفموي", scIdx: 0, partKey: "t1" },
-    { title: "2. مانع استعمال Nasopharyngeal Airway", scIdx: 1, partKey: "t4" }
-  ],
-  "p3-t1": [
-    { title: "1. سلك التثبيت المؤقت Bridle Wire", scIdx: 0, partKey: "t1" },
-    { title: "2. القيء على اللوح الشوكي ودواعي التنبيب", scIdx: 1, partKey: "t3" }
-  ],
-  "p3-t2": [
-    { title: "1. Cricothyroidotomy (بالإبرة 45m وبالمشرط)", scIdx: 0, partKey: "t2" },
-    { title: "2. Surgical Tracheostomy (الحلقة 2 و 3)", scIdx: 1, partKey: "t4" }
-  ],
-  "p4-t1": [
-    { title: "1. Pneumothorax / Hemothorax وأنبوب الصدر", scIdx: 0, partKey: "t2" },
-    { title: "2. الصدر السائب وتمزق الحجاب والمنظار", scIdx: 1, partKey: "t1" }
-  ],
-  "p4-t2": [
-    { title: "1. الكسور المغلقة الاعتيادية vs Panfacial", scIdx: 0, partKey: "t1" },
-    { title: "2. سرعة حدوث Hypovolemia عند الأطفال الصغار", scIdx: 1, partKey: "t2" }
-  ],
-  "p5-t1": [
-    { title: "1. الرعاف الأمامي vs بالون البلعوم الأنفي الخلفي", scIdx: 0, partKey: "t2" },
-    { title: "2. علامات نقص الحجم الـ 7 ورد الكسور النازفة", scIdx: 1, partKey: "t3" }
-  ],
-  "p5-t2": [
-    { title: "1. فشل ربط الشرايين بسبب الدوران الجانبي", scIdx: 0, partKey: "t2" },
-    { title: "2. القسطرة والانصمام الانتقائي الفائق", scIdx: 1, partKey: "t3" }
-  ],
-  "p6-t1": [
-    { title: "1. القسطرتان الوريديتان والإنعاش 3:1 و 2000 mL", scIdx: 0, partKey: "t2" },
-    { title: "2. انتفاخ الرقبة القاتل وحدود إدرار البول", scIdx: 1, partKey: "t1" }
-  ],
-  "p6-t2": [
-    { title: "1. مقياس النقاط الأربع AVPU في المسح الأولي", scIdx: 0, partKey: "t2" },
-    { title: "2. التفاعل المباشر والتوافقي للحدقة للضوء", scIdx: 1, partKey: "t1" }
-  ],
-  "p7-t1": [
-    { title: "1. الأسباب الثلاثة للحدقة المتوسعة وارتفاع ICP", scIdx: 0, partKey: "t3" },
-    { title: "2. حدود مقياس GCS (3–15) واستبعاد المقلدات", scIdx: 1, partKey: "t2" }
-  ],
-  "p7-t2": [
-    { title: "1. محور العين (4) ومحور الكلام (5 أو T للمنبّب)", scIdx: 0, partKey: "t1" },
-    { title: "2. محور الحركة (6–1) وفرق Decorticate و Decerebrate", scIdx: 1, partKey: "t3" }
-  ],
-  "p8-t1": [
-    { title: "1. الإصابات الأربعة المهددة للبصر وفحص العين", scIdx: 0, partKey: "t1" },
-    { title: "2. التعريض الدافئ و Logroll والمسح الثانوي", scIdx: 1, partKey: "t3" }
-  ],
-  "p8-t2": [
-    { title: "1. مفهوم الساعة الذهبية وأهمية النقل المبكر", scIdx: 0, partKey: "t3" },
-    { title: "2. شروط النقل الإجباري ووجود طبيب التخدير", scIdx: 1, partKey: "t1" }
-  ],
-  "p9-t1": [
-    { title: "1. القمة الأولى vs القمة الثانية (الساعة الذهبية)", scIdx: 0, partKey: "t2" },
-    { title: "2. الجراحة المنقذة قبل النقل والقمة الثالثة", scIdx: 1, partKey: "t3" }
-  ],
-  "p9-t2": [
-    { title: "1. التدخل المهني في موقع الحادث (3 مهام)", scIdx: 0, partKey: "t1" },
-    { title: "2. التوازن بين التثبيت والنقل السريع للـ ED", scIdx: 1, partKey: "t3" }
-  ]
-};
-
-function stripCueLabelTags(html) {
-  return String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function makeDefaultPeaks(count, seedStr) {
-  let hash = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    hash ^= seedStr.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  const peaks = [];
-  for (let i = 0; i < count; i++) {
-    hash ^= (i + 1) * 374761393;
-    hash = Math.imul(hash, 1274126177);
-    const v = 0.22 + ((hash >>> 0) % 72) / 100;
-    peaks.push(Number(v.toFixed(2)));
-  }
-  return peaks;
-}
-
-ACADEMY_PAGES.forEach((page) => {
-  page.topics.forEach((topic) => {
-    const cuesMap = /* @__PURE__ */ new Map();
-    topic.segments.forEach((seg) => {
-      if (seg.enHtml && !seg.enHtml.includes("data-en-cue=")) {
-        seg.enHtml = seg.enHtml.replace(/<mark\b([^>]*?)data-pair="(\d+)"([^>]*)>([\s\S]*?)<\/mark>/g, (full, pre, pid, post, inner) => {
-          const cid = "c" + pid;
-          if (!cuesMap.has(cid)) {
-            const clean = stripCueLabelTags(inner);
-            cuesMap.set(cid, clean.length > 64 ? clean.slice(0, 61) + "..." : clean);
-          }
-          return `<mark${pre}data-pair="${pid}" data-en-cue="${cid}"${post}>${inner}</mark>`;
-        });
-      }
-      if (seg.iqHtml && !seg.iqHtml.includes("data-cue=")) {
-        seg.iqHtml = seg.iqHtml.replace(/<p>([\s\S]*?)<\/p>/g, (full, inner) => {
-          const pairMatches = Array.from(inner.matchAll(/data-pair="(\d+)"/g));
-          if (pairMatches.length === 1) {
-            return `<p data-cue="c${pairMatches[0][1]}">${inner}</p>`;
-          }
-          if (pairMatches.length > 1) {
-            const tagged = inner.replace(/<mark\b([^>]*?)data-pair="(\d+)"([^>]*)>/g, (m, pre, pid, post) => {
-              return `<mark${pre}data-pair="${pid}" data-cue="c${pid}"${post}>`;
-            });
-            return `<p>${tagged}</p>`;
-          }
-          return full;
-        });
-      }
-    });
-    if (!topic.audioSync) {
-      const cueEntries = Array.from(cuesMap.entries());
-      let cursorSec = 0;
-      const cues = cueEntries.map(([id, label]) => {
-        const start = Number(cursorSec.toFixed(2));
-        const dur = Math.max(4, Math.min(9, Number((label.length * 0.11 + 2.5).toFixed(2))));
-        cursorSec += dur + 0.18;
-        return {
-          id,
-          start,
-          end: Number((start + dur).toFixed(2)),
-          label
-        };
-      });
-      const totalDur = Math.max(12, Math.ceil(cursorSec));
-      const rawChaps = TOPIC_CHAPTER_DEFAULTS[topic.id] || [
-        { title: "1. العرض الأساسي للموضوع", scIdx: 0, partKey: "t1" },
-        { title: "2. التفاصيل السريرية والامتحان", scIdx: 1, partKey: "t2" }
-      ];
-      const step = totalDur / rawChaps.length;
-      const chapters = rawChaps.map((ch, idx) => ({
-        title: ch.title,
-        start: Number((idx * step).toFixed(2)),
-        end: Number(((idx + 1) * step).toFixed(2)),
-        scIdx: ch.scIdx,
-        partKey: ch.partKey
-      }));
-      topic.audioSync = {
-        src: "",
-        srcFallback: "",
-        title: "الشرح الصوتي: " + topic.titleAr,
-        duration: totalDur,
-        peaks: makeDefaultPeaks(96, topic.id),
-        chapters,
-        cues
-      };
-    }
-  });
-});
 
 export {
   ACADEMY_PAGES,

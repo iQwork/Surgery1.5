@@ -1,7 +1,7 @@
 import { ACADEMY_PAGES, PAGE_REVIEWS } from "./data/lectureData.js";
 import { MCQ_BANK } from "./data/mcqBank.js";
 import { cleanupAllStudios, mountMediaStudio } from "./mediaStudio.js";
-import { cleanupAllAudio, mountTopicAudioPlayer } from "./audioEngine.js";
+import { colorizeReviewText, extractHintsFromPage, extractHintsFromTopic } from "./reviewHighlight.js";
 
 const PAGES = ACADEMY_PAGES;
 const REVIEWS = PAGE_REVIEWS;
@@ -170,7 +170,6 @@ function switchView(view) {
   document.getElementById("viewReview")?.classList.toggle("hidden", normalized !== "review");
   document.getElementById("viewQbank")?.classList.toggle("hidden", normalized !== "qbank");
   if (normalized !== "lecture") {
-    cleanupAllAudio();
     cleanupAllStudios();
   }
   if (normalized === "lecture") renderLecturePage(state.currentPage);
@@ -210,27 +209,28 @@ function openTopicReviewLightbox(topicId) {
   const res = findTopic(topicId);
   if (!res) return;
   const t = res.topic;
+  const hints = extractHintsFromTopic(t);
   const rev = t.review || { focusPoints: [], terms: [], compare: null };
   const isRevDone = state.reviewCompletedTopics.indexOf(t.id) !== -1;
   const isHard = state.reviewHardTopics.indexOf(t.id) !== -1;
   let html = '<div style="margin-bottom:16px;"><div style="font-size:0.85rem; color:var(--turquoise); font-weight:800;">' + esc(t.indexLabel) + '</div><div class="ltr" style="font-size:1.15rem; font-weight:800; color:var(--navy);">' + esc(t.titleEn) + '</div><div style="color:var(--text-secondary); font-weight:700;">' + esc(t.titleAr) + "</div></div>";
   if (rev.simpleWay) {
-    html += '<div style="padding:14px 16px; border-radius:12px; background:var(--gold-bg); border:1px solid rgba(180,138,62,0.34); margin-bottom:16px;"><div style="font-weight:800; color:var(--gold); margin-bottom:6px; font-size:0.95rem;">أبسط طريقة تفهمها:</div><div style="font-weight:600; color:var(--text-primary); line-height:1.75;">' + esc(rev.simpleWay) + "</div></div>";
+    html += '<div class="review-simple-box" style="margin-bottom:16px;"><div class="review-simple-lbl">أبسط طريقة تفهمها:</div><div class="review-simple-txt">' + colorizeReviewText(rev.simpleWay, hints) + "</div></div>";
   }
-  html += '<div style="padding:16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-hairline); margin-bottom:16px;"><div style="font-weight:800; color:var(--navy); margin-bottom:10px;">أبرز النقاط المركزة للامتحان:</div><ul style="padding-right:18px; display:flex; flex-direction:column; gap:8px;">';
-  rev.focusPoints.forEach((pt) => {
-    html += "<li>" + esc(pt) + "</li>";
+  html += '<div class="review-points-box" style="margin-bottom:16px;"><div class="review-points-head">أبرز النقاط المركزة للامتحان:</div><ul class="review-points-list">';
+  rev.focusPoints.forEach((pt, idx) => {
+    html += '<li class="review-point-item"><span class="review-point-badge">' + (idx + 1) + '</span><span>' + colorizeReviewText(pt, hints) + "</span></li>";
   });
   html += "</ul></div>";
   if (rev.terms && rev.terms.length) {
     html += '<div style="font-weight:800; color:var(--navy); margin-bottom:10px;">بطاقات استرجاع المصطلحات (اضغط لكشف الشرح):</div><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-bottom:16px;">';
     rev.terms.forEach((term) => {
-      html += `<div class="flashcard" onclick="this.querySelector('.fc-ans').classList.toggle('hidden')"><div class="ltr" style="font-weight:800; color:var(--navy);">` + esc(term.en) + '</div><div style="font-size:0.78rem; color:var(--turquoise); margin-top:4px;">اضغط هنا لإظهار المعنى</div><div class="fc-ans hidden" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border-strong); font-size:0.9rem;">' + esc(term.iq) + "</div></div>";
+      html += `<div class="flashcard" onclick="this.querySelector('.fc-ans').classList.toggle('hidden')"><div class="ltr" style="font-weight:800; color:var(--navy);">` + colorizeReviewText(term.en, hints) + '</div><div style="font-size:0.78rem; color:var(--turquoise); margin-top:4px;">اضغط هنا لإظهار المعنى</div><div class="fc-ans hidden" style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border-strong); font-size:0.9rem; line-height:1.75;">' + colorizeReviewText(term.iq, hints) + "</div></div>";
     });
     html += "</div>";
   }
   if (rev.compare) {
-    html += '<div style="padding:16px; border-radius:12px; background:var(--turquoise-bg); border:1px solid rgba(13,148,136,0.25); margin-bottom:16px;"><div style="font-weight:800; color:var(--navy); margin-bottom:10px;">' + esc(rev.compare.title) + '</div><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;"><div style="background:var(--bg-surface); padding:12px; border-radius:8px;"><div style="font-weight:800; color:var(--turquoise);">' + esc(rev.compare.aLabel) + "</div><div>" + esc(rev.compare.aText) + '</div></div><div style="background:var(--bg-surface); padding:12px; border-radius:8px;"><div style="font-weight:800; color:var(--gold);">' + esc(rev.compare.bLabel) + "</div><div>" + esc(rev.compare.bText) + "</div></div></div></div>";
+    html += '<div style="padding:16px; border-radius:12px; background:var(--turquoise-bg); border:1px solid rgba(13,148,136,0.25); margin-bottom:16px;"><div style="font-weight:800; color:var(--navy); margin-bottom:10px;">' + esc(rev.compare.title) + '</div><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;"><div style="background:var(--bg-surface); padding:12px; border-radius:8px; line-height:1.7;"><div style="font-weight:800; color:var(--turquoise); margin-bottom:4px;">' + esc(rev.compare.aLabel) + "</div><div>" + colorizeReviewText(rev.compare.aText, hints) + '</div></div><div style="background:var(--bg-surface); padding:12px; border-radius:8px; line-height:1.7;"><div style="font-weight:800; color:var(--gold); margin-bottom:4px;">' + esc(rev.compare.bLabel) + "</div><div>" + colorizeReviewText(rev.compare.bText, hints) + "</div></div></div></div>";
   }
   html += '<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; padding-top:12px; border-top:1px solid var(--border-hairline);"><button class="btn-primary" id="lbMarkRevDone">' + (isRevDone ? "تمت مراجعة هذا الموضوع" : "تثبيت إتمام المراجعة") + '</button><button class="btn-secondary" id="lbToggleHard">' + (isHard ? "محدد كموضوع يحتاج تكراراً" : "إضافة لقائمة التكرار الصعب") + "</button></div>";
   openLightbox("مراجعة الموضوع: " + t.titleAr, html);
@@ -260,18 +260,20 @@ function openTopicReviewLightbox(topicId) {
 function openPageReviewLightbox(pageNum) {
   const pr = REVIEWS[pageNum];
   if (!pr) return;
+  const pageObj = PAGES.find((p) => p.pageNumber === pageNum);
+  const hints = extractHintsFromPage(pageObj);
   let html = "";
   if (pr.simpleWay) {
-    html += '<div style="padding:14px 16px; border-radius:12px; background:var(--turquoise-bg); border:1px solid rgba(13,148,136,0.3); margin-bottom:16px;"><div style="font-weight:800; color:var(--turquoise); margin-bottom:6px; font-size:0.95rem;">أبسط طريقة تفهم بيها زبدة الصفحة:</div><div style="font-weight:600; color:var(--text-primary); line-height:1.75;">' + esc(pr.simpleWay) + "</div></div>";
+    html += '<div class="review-capsule-hero" style="margin-bottom:16px;"><div style="font-weight:800; color:var(--turquoise); margin-bottom:6px; font-size:0.95rem;">أبسط طريقة تفهم بيها زبدة الصفحة:</div><div style="font-weight:600; color:var(--text-primary); line-height:1.82;">' + colorizeReviewText(pr.simpleWay, hints) + "</div></div>";
   }
-  html += '<div style="padding:16px; border-radius:12px; background:var(--bg-canvas); border:1px solid var(--border-hairline); margin-bottom:16px;"><div style="font-weight:800; color:var(--navy); margin-bottom:10px;">الخلاصة الكاملة للصفحة ' + pageNum + ':</div><ul style="padding-right:18px; display:flex; flex-direction:column; gap:8px;">';
-  (pr.takeaways || []).forEach((item) => {
-    html += "<li>" + esc(item) + "</li>";
+  html += '<div class="review-points-box" style="margin-bottom:16px;"><div class="review-points-head">الخلاصة الكاملة للصفحة ' + pageNum + ':</div><ul class="review-points-list">';
+  (pr.takeaways || []).forEach((item, idx) => {
+    html += '<li class="review-point-item"><span class="review-point-badge">' + (idx + 1) + '</span><span>' + colorizeReviewText(item, hints) + "</span></li>";
   });
   html += "</ul></div>";
-  html += '<div style="padding:16px; border-radius:12px; background:var(--gold-bg); border:1px solid rgba(180,138,62,0.30);"><div style="font-weight:800; color:var(--gold); margin-bottom:8px;">مصائد الامتحان السريرية في هذه الصفحة:</div><ul style="padding-right:18px; display:flex; flex-direction:column; gap:6px;">';
+  html += '<div class="review-traps-box"><div class="review-simple-lbl" style="margin-bottom:8px;">مصائد الامتحان السريرية في هذه الصفحة:</div><ul class="review-points-list">';
   (pr.traps || []).forEach((tr) => {
-    html += "<li>" + esc(tr) + "</li>";
+    html += '<li class="review-point-item"><span class="review-point-badge warn">!</span><span>' + colorizeReviewText(tr, hints) + "</span></li>";
   });
   html += "</ul></div>";
   openLightbox(pr.title, html);
@@ -413,7 +415,6 @@ function goToPage(pageNum) {
 
 function renderLecturePage(pageNum) {
   cleanupAllStudios();
-  cleanupAllAudio();
   const pageObj = PAGES.find((p) => p.pageNumber === pageNum) || PAGES[0];
   if (!pageObj) return;
   const pills = document.getElementById("pagePillsContainer");
@@ -445,11 +446,9 @@ function renderLecturePage(pageNum) {
       "استوديو تشريحي تفاعلي (4 طبقات):"
     );
     html += '<article class="topic-section" id="topic-' + esc(t.id) + '"><div class="topic-header"><div><div class="topic-index">' + esc(t.indexLabel) + '</div><h3 class="topic-title-en">' + esc(t.titleEn) + '</h3><div class="topic-title-ar">' + esc(t.titleAr) + '</div></div><div class="topic-actions-inline"><button class="action-chip-btn ' + (isTopicDone ? "active" : "") + '" data-toggle-topic="' + esc(t.id) + '">' + (isTopicDone ? "مكتمل" : "تحديد كمكتمل") + '</button><button class="action-chip-btn ' + (isBook ? "bookmarked" : "") + '" data-toggle-book="' + esc(t.id) + '">' + (isBook ? "محفوظ للمراجعة" : "حفظ للمراجعة") + "</button></div></div>";
-    html += '<div class="aud-segments-wrap" id="aud-seg-' + esc(t.id) + '">';
     t.segments.forEach((seg) => {
       html += '<div class="segment-pair"><div class="en-block">' + seg.enHtml + '</div><div class="iq-block">' + seg.iqHtml + "</div></div>";
     });
-    html += "</div>";
     if (t.helperNote) {
       html += '<div class="helper-note"><div class="helper-note-title">توضيح علمي إضافي خارج النص الأصلي للملزمة:</div><div>' + esc(t.helperNote) + "</div></div>";
     }
@@ -461,8 +460,6 @@ function renderLecturePage(pageNum) {
   if (!mount) return;
   mount.innerHTML = html;
   pageObj.topics.forEach((t) => {
-    const articleEl = document.getElementById("topic-" + t.id);
-    if (articleEl) mountTopicAudioPlayer(articleEl, t);
     const stage = document.getElementById("vis-" + t.id);
     if (stage) mountMediaStudio(stage, t);
   });
@@ -565,16 +562,19 @@ function renderFocusedReviewView() {
       }
     });
   });
-  let h = '<div class="workspace-panel"><h2 style="font-size:1.5rem; font-weight:800; color:var(--navy); margin-bottom:6px;">المراجعة المركزة الذكية</h2><p style="color:var(--text-secondary); margin-bottom:16px;">راجع المادة كاملة أو صفحة محددة أو المواضيع المحفوظة والصعبة بنظام الاستدعاء النشط والتكرار</p><div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:20px;"><button class="sim-btn ' + (scope === "all" ? "active" : "") + '" data-rscope="all">كل المحاضرة (' + PAGES.reduce((a, p) => a + p.topics.length, 0) + ' موضوع)</button><button class="sim-btn ' + (scope === "page" ? "active" : "") + '" data-rscope="page">صفحة محددة</button><button class="sim-btn ' + (scope === "hard" ? "active" : "") + '" data-rscope="hard">المحفوظة والصعبة (' + (state.reviewHardTopics.length + state.bookmarkedTopics.length) + ")</button>" + (scope === "page" ? '<select class="select-input" style="max-width:170px;" id="revPageSelect">' + PAGES.map(
+  let h = '<div class="workspace-panel"><h2 style="font-size:1.5rem; font-weight:800; color:var(--navy); margin-bottom:6px;">المراجعة المركزة الذكية</h2><p style="color:var(--text-secondary); margin-bottom:16px;">راجع المادة كاملة أو صفحة محددة أو المواضيع المحفوظة والصعبة بنظام الاستدعاء النشط والتكرار</p><div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;"><button class="sim-btn ' + (scope === "all" ? "active" : "") + '" data-rscope="all">كل المحاضرة (' + PAGES.reduce((a, p) => a + p.topics.length, 0) + ' موضوع)</button><button class="sim-btn ' + (scope === "page" ? "active" : "") + '" data-rscope="page">صفحة محددة</button><button class="sim-btn ' + (scope === "hard" ? "active" : "") + '" data-rscope="hard">المحفوظة والصعبة (' + (state.reviewHardTopics.length + state.bookmarkedTopics.length) + ")</button>" + (scope === "page" ? '<select class="select-input" style="max-width:170px;" id="revPageSelect">' + PAGES.map(
     (p) => '<option value="' + p.pageNumber + '" ' + (p.pageNumber === selPage ? "selected" : "") + ">صفحة " + p.pageNumber + "</option>"
   ).join("") + "</select>" : "") + "</div>";
+  h += '<div class="review-legend-strip"><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-def)"></span>تعاريف ومصطلحات</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-func)"></span>وظائف وإجراءات</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-cause)"></span>أسباب ودواعي</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-warn)"></span>أعراض وتحذيرات</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-class)"></span>تصنيفات وأنواع</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-diff)"></span>فروقات ومقارنات</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-num)"></span>أرقام وقياسات</span><span class="legend-item"><span class="legend-swatch" style="background:var(--hl-exam)"></span>مهم للامتحان</span></div>';
   if (scope === "all" || scope === "page") {
     const prPages = scope === "page" ? PAGES.filter((p) => p.pageNumber === selPage) : PAGES;
-    h += '<div style="margin-bottom:22px;"><div style="font-weight:800; color:var(--turquoise); margin-bottom:10px; font-size:0.95rem;">كبسولات الصفحات السريعة (زبدة كل صفحة بأسلوب العيادة):</div><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px;">';
+    h += '<div style="margin-bottom:24px;"><div style="font-weight:800; color:var(--turquoise); margin-bottom:10px; font-size:0.95rem;">كبسولات الصفحات السريعة (زبدة كل صفحة بأسلوب العيادة):</div><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:12px;">';
     prPages.forEach((p) => {
       const pr = REVIEWS[p.pageNumber];
       if (!pr) return;
-      h += '<div style="padding:13px 15px; border-radius:12px; background:var(--turquoise-bg); border:1px solid rgba(13,148,136,0.28); display:flex; flex-direction:column; justify-content:space-between; gap:8px;"><div><div style="font-weight:800; color:var(--navy); font-size:0.88rem; margin-bottom:4px;">' + esc(pr.title) + '</div><div style="font-size:0.84rem; color:var(--text-primary); line-height:1.68;">' + esc(pr.simpleWay || pr.takeaways && pr.takeaways[0] || "") + '</div></div><div style="display:flex; justify-content:flex-end;"><button type="button" class="btn-secondary" data-rev-page-lb="' + p.pageNumber + '" style="padding:5px 11px; font-size:0.78rem;">مصائد وملخص الصفحة ' + p.pageNumber + "</button></div></div>";
+      const pHints = extractHintsFromPage(p);
+      const capText = pr.simpleWay || (pr.takeaways && pr.takeaways[0]) || "";
+      h += '<div class="review-capsule-card"><div><div class="review-capsule-title">' + esc(pr.title) + '</div><div class="review-capsule-body">' + colorizeReviewText(capText, pHints) + '</div></div><div style="display:flex; justify-content:flex-end;"><button type="button" class="btn-secondary" data-rev-page-lb="' + p.pageNumber + '" style="padding:5px 11px; font-size:0.78rem;">مصائد وملخص الصفحة ' + p.pageNumber + "</button></div></div>";
     });
     h += "</div></div>";
   }
@@ -583,9 +583,13 @@ function renderFocusedReviewView() {
   } else {
     items.forEach((it) => {
       const t = it.topic;
+      const tHints = extractHintsFromTopic(t);
       const done = state.reviewCompletedTopics.indexOf(t.id) !== -1;
-      const swHtml = t.review && t.review.simpleWay ? '<div style="padding:11px 14px; border-radius:10px; background:var(--gold-bg); border:1px solid rgba(180,138,62,0.3); margin-bottom:10px; font-size:0.92rem; line-height:1.7;"><strong style="color:var(--gold);">أبسط طريقة تفهمها:</strong> ' + esc(t.review.simpleWay) + "</div>" : "";
-      h += '<div style="padding:18px; border-radius:14px; background:var(--bg-canvas); border:1px solid var(--border-hairline); margin-bottom:14px;"><div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px;"><div><span style="font-size:0.78rem; color:var(--turquoise); font-weight:800;">صفحة ' + it.page + '</span><div class="ltr" style="font-weight:800; color:var(--navy);">' + esc(t.titleEn) + '</div><div style="font-weight:700; color:var(--text-secondary);">' + esc(t.titleAr) + '</div></div><div style="display:flex; gap:8px;"><button class="btn-secondary" data-rev-lb="' + esc(t.id) + '" style="padding:8px 14px; font-size:0.84rem;">' + (done ? "مكتملة — فتح المراجعة" : "فتح بطاقات المراجعة") + '</button><button class="btn-secondary" data-rev-quiz="' + esc(t.id) + '" style="padding:8px 14px; font-size:0.84rem;">اختبر نفسك</button></div></div>' + swHtml + '<ul style="padding-right:18px; font-size:0.9rem; color:var(--text-primary); display:flex; flex-direction:column; gap:5px;">' + (t.review && t.review.focusPoints ? t.review.focusPoints.map((pt) => "<li>" + esc(pt) + "</li>").join("") : "") + "</ul></div>";
+      const swHtml = t.review && t.review.simpleWay ? '<div class="review-simple-box"><div class="review-simple-lbl">أبسط طريقة تفهمها:</div><div class="review-simple-txt">' + colorizeReviewText(t.review.simpleWay, tHints) + "</div></div>" : "";
+      const ptsHtml = t.review && t.review.focusPoints && t.review.focusPoints.length
+        ? '<div class="review-points-box"><div class="review-points-head">أبرز النقاط المركزة للامتحان:</div><ul class="review-points-list">' + t.review.focusPoints.map((pt, idx) => '<li class="review-point-item"><span class="review-point-badge">' + (idx + 1) + '</span><span>' + colorizeReviewText(pt, tHints) + "</span></li>").join("") + "</ul></div>"
+        : "";
+      h += '<div class="review-topic-card"><div class="review-topic-head"><div><span style="font-size:0.78rem; color:var(--turquoise); font-weight:800;">صفحة ' + it.page + '</span><div class="ltr" style="font-weight:800; color:var(--navy); font-size:1.05rem;">' + esc(t.titleEn) + '</div><div style="font-weight:700; color:var(--text-secondary);">' + esc(t.titleAr) + '</div></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn-secondary" data-rev-lb="' + esc(t.id) + '" style="padding:8px 14px; font-size:0.84rem;">' + (done ? "مكتملة — فتح المراجعة" : "فتح بطاقات المراجعة") + '</button><button class="btn-secondary" data-rev-quiz="' + esc(t.id) + '" style="padding:8px 14px; font-size:0.84rem;">اختبر نفسك</button></div></div>' + swHtml + ptsHtml + "</div>";
     });
   }
   h += "</div>";
