@@ -315,6 +315,7 @@ function mountMediaStudio(stageEl, topic) {
   let paramVal = spec.interactiveParam.defaultVal;
   let elapsed = 0;
   let lastFrameMs = performance.now();
+  let transitionAtMs = performance.now();
   let rafId = 0;
   const resolveAssetUrl = (u) => u.startsWith("/src/") ? `.${u}` : u;
   const resolvedImageUrl = resolveAssetUrl(spec.imageUrl);
@@ -334,6 +335,12 @@ function mountMediaStudio(stageEl, topic) {
     cx: targetFocus().cx,
     cy: targetFocus().cy,
     scale: targetFocus().scale * userZoom
+  };
+  const curHalo = {
+    nx: targetFocus().cx,
+    ny: targetFocus().cy,
+    rNorm: 0.24,
+    initialized: false
   };
   const xrayButtonsHtml = hasRealXray ? `
         <button type="button" class="sim-btn active" data-ms-mode="normal">طبيعي</button>
@@ -596,6 +603,7 @@ function mountMediaStudio(stageEl, topic) {
     const sc = spec.scenarios[scenarioIdx];
     elapsed = 0;
     userZoom = 1;
+    transitionAtMs = performance.now();
     isPlaying = true;
     playBtn.textContent = "إيقاف مؤقت";
     playBtn.classList.add("active");
@@ -1213,32 +1221,61 @@ function mountMediaStudio(stageEl, topic) {
         }
         ctx.restore();
       },
-      drawFocusAperture(ctx, centerNorm, radiusNorm, dimAlpha = 0.42) {
-        const cp = m.toPx(centerNorm.x, centerNorm.y);
-        const rPx = Math.max(24, radiusNorm * dw);
+      drawFocusAperture(ctx, centerNorm, radiusNorm) {
+        if (!curHalo.initialized) {
+          curHalo.nx = centerNorm.x;
+          curHalo.ny = centerNorm.y;
+          curHalo.rNorm = radiusNorm;
+          curHalo.initialized = true;
+        } else if (!haloUpdatedThisFrame) {
+          curHalo.nx = lerp(curHalo.nx, centerNorm.x, frameDamp);
+          curHalo.ny = lerp(curHalo.ny, centerNorm.y, frameDamp);
+          curHalo.rNorm = lerp(curHalo.rNorm, radiusNorm, frameDamp);
+        }
+        haloUpdatedThisFrame = true;
+
+        const cp = m.toPx(curHalo.nx, curHalo.ny);
+        const rPx = Math.max(36, curHalo.rNorm * dw);
+        const transAge = Math.max(0, (frameNowMs - transitionAtMs) / 1000);
+        const easeIn = Math.sin(Math.min(1, transAge / 0.22) * Math.PI * 0.5);
+        const transGlow = easeIn * Math.exp(-Math.max(0, transAge - 0.14) * 2.2);
+
         ctx.save();
-        const grad = ctx.createRadialGradient(
+        // 1) Soft feathered 10% cinematic dimming over inactive / previous sections
+        const dimGrad = ctx.createRadialGradient(
           cp.x,
           cp.y,
           rPx * 0.58,
           cp.x,
           cp.y,
-          rPx * 1.18
+          rPx * 1.48
         );
-        grad.addColorStop(0, "rgba(4, 10, 20, 0)");
-        grad.addColorStop(1, `rgba(4, 10, 20, ${Math.max(0, Math.min(0.85, dimAlpha))})`);
-        ctx.fillStyle = grad;
+        dimGrad.addColorStop(0, "rgba(3, 8, 18, 0)");
+        dimGrad.addColorStop(0.62, "rgba(3, 8, 18, 0.04)");
+        dimGrad.addColorStop(1, "rgba(3, 8, 18, 0.10)");
+        ctx.fillStyle = dimGrad;
         ctx.fillRect(0, 0, m.vw, m.vh);
-        ctx.strokeStyle = "rgba(45, 212, 191, 0.28)";
-        ctx.lineWidth = 1.2;
+
+        // 2) Ethereal volumetric transition halo (pure feathered light bloom, no hard rings)
+        const haloOuterR = rPx * (1.28 + transGlow * 0.16);
+        const haloGrad = ctx.createRadialGradient(cp.x, cp.y, rPx * 0.12, cp.x, cp.y, haloOuterR);
+        haloGrad.addColorStop(0, `rgba(186, 230, 253, ${(0.025 + transGlow * 0.065).toFixed(4)})`);
+        haloGrad.addColorStop(0.55, `rgba(56, 189, 248, ${(0.03 + transGlow * 0.085).toFixed(4)})`);
+        haloGrad.addColorStop(0.78, `rgba(45, 212, 191, ${(0.015 + transGlow * 0.055).toFixed(4)})`);
+        haloGrad.addColorStop(1, "rgba(45, 212, 191, 0)");
+        ctx.fillStyle = haloGrad;
         ctx.beginPath();
-        ctx.arc(cp.x, cp.y, rPx, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.arc(cp.x, cp.y, haloOuterR, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
     };
   }
+  let frameNowMs = performance.now();
+  let frameDamp = 0.15;
+  let haloUpdatedThisFrame = false;
   function tick(now) {
+    frameNowMs = now;
     const dt = Math.min(0.1, (now - lastFrameMs) / 1e3);
     lastFrameMs = now;
     const sc = spec.scenarios[scenarioIdx];
@@ -1250,6 +1287,8 @@ function mountMediaStudio(stageEl, topic) {
     timeEl.textContent = `${formatSec(elapsed)} / ${formatSec(dur)}`;
     const desiredScale = Math.min(2.4, sc.focus.scale * userZoom);
     const damp = 1 - Math.exp(-dt * 8.5);
+    frameDamp = damp;
+    haloUpdatedThisFrame = false;
     curCam.cx = lerp(curCam.cx, sc.focus.cx, damp);
     curCam.cy = lerp(curCam.cy, sc.focus.cy, damp);
     curCam.scale = lerp(curCam.scale, desiredScale, damp);

@@ -6,12 +6,15 @@ const IMG_CHEST_TRAUMA = "./src/assets/images/chest_thoracic_trauma_179618990554
 const IMG_FACIAL_FRACTURE = "./src/assets/images/facial_panfacial_fracture_1796189906115.jpg";
 const IMG_IV_HEMORRHAGE = "./src/assets/images/iv_resuscitation_hemorrhage_1796189907479.jpg";
 const IMG_PUPIL_NEURO = "./src/assets/images/pupil_neuro_gcs_1796189907328.jpg";
-const IMG_AMBULANCE_EMS = "./src/assets/images/ambulance_prehospital_trimodal_1796189908754.jpg";
 const IMG_PREHOSPITAL_TRIAD = "./src/assets/images/prehospital_ems_triad_1796206126200.jpg";
 const IMG_AIRWAY_BRIDLE_BOARD = "./src/assets/images/airway_bridle_board_1796218563560.jpg";
 const IMG_ETIOLOGY_ALL6 = "./src/assets/images/maxillofacial_etiology_all6_1796247453798.jpg";
 const IMG_EMBO_LIGATION = "./src/assets/images/embolization_vs_ligation_triad_1796247942104.jpg";
 const IMG_EXPOSURE_VISION4 = "./src/assets/images/exposure_logroll_vision4_1796247942956.jpg";
+const IMG_TRIMODAL_PEAKS = "./src/assets/images/trimodal_mortality_peaks_1796268624356.jpg";
+const IMG_ATLS_ABCDE = "./src/assets/images/atls_abcde_primary_survey_1796269128775.jpg";
+const IMG_CSPINE_QUAD = "./src/assets/images/cspine_consciousness_quad_1796269814714.jpg";
+const IMG_JAWTHRUST_QUAD = "./src/assets/images/jawthrust_oral_npa_quad_1796269814577.jpg";
 
 const TOPIC_STUDIOS = {
   "p1-t1": {
@@ -203,9 +206,9 @@ const TOPIC_STUDIOS = {
 
   "p1-t2": {
     simId: "p1-atls-abcde-sim",
-    imageUrl: IMG_CSPINE_CLINICAL,
+    imageUrl: IMG_ATLS_ABCDE,
     supportsXray: false,
-    imageAlt: "ATLS primary survey ABCDE sequence in emergency trauma bay",
+    imageAlt: "Five-vignette seamless dark-navy 3D anatomical sequence of ATLS ABCDE primary survey: A airway with cervical collar, B ventilated lungs, C heart circulation with hemorrhage control and IV fluid, D neurological brain and pupil light beam, and E complete unclothed body exposure scan",
     hudTitleAr: "فلسفة ATLS وتسلسل المسح الأولي والإنعاش ABCDE",
     hudBadgeEn: "ATLS · 3 Steps · Primary Survey ABCDE",
     interactiveParam: {
@@ -223,8 +226,8 @@ const TOPIC_STUDIOS = {
     },
     dragGizmo: {
       kind: "line",
-      p0: { x: 0.48, y: 0.48 },
-      p1: { x: 0.86, y: 0.72 },
+      p0: { x: 0.18, y: 0.34 },
+      p1: { x: 0.67, y: 0.73 },
       handleLabel: "اسحب خطوات ABCDE ⇅"
     },
     targets: [
@@ -232,45 +235,45 @@ const TOPIC_STUDIOS = {
         id: "t1",
         labelAr: "A: مجرى الهواء والعنق",
         titleEn: "A - Airway & Cervical Spine Protection",
-        descIq: "الخطوة الأولى تأمين مجرى الهواء بالتزامن مع حماية الفقرات العنقية بالطوق أو اللوح.",
+        descIq: "الخطوة الأولى تأمين مجرى الهواء بالتزامن مع حماية الفقرات العنقية بالطوق الصلب.",
         syncKeywords: ["Airway maintenance", "cervical spine"],
-        posPct: { x: 52, y: 66 },
+        posPct: { x: 18, y: 34 },
         color: "#2DD4BF"
       },
       {
         id: "t2",
         labelAr: "B: التنفس والتهوية",
         titleEn: "B - Breathing and Ventilation",
-        descIq: "الخطوة الثانية التأكد من وصول الهواء للرئتين وكفاءة التهوية في جدار الصدر.",
+        descIq: "الخطوة الثانية التأكد من امتلاء الرئتين بالهواء وكفاءة التهوية في القفص الصدري.",
         syncKeywords: ["Breathing", "ventilation"],
-        posPct: { x: 64, y: 74 },
+        posPct: { x: 50, y: 29 },
         color: "#38BDF8"
       },
       {
         id: "t3",
         labelAr: "C: الدورة الدموية والنزف",
         titleEn: "C - Circulation with Hemorrhage Control",
-        descIq: "الخطوة الثالثة إيقاف النزيف وتعويض السوائل الوريدية والمراقبة الدموية المستمرة.",
+        descIq: "الخطوة الثالثة إيقاف النزيف القلبي الوعائي وتعويض السوائل الوريدية فوراً.",
         syncKeywords: ["Circulation", "hemorrhage"],
-        posPct: { x: 85, y: 45 },
+        posPct: { x: 83, y: 31 },
         color: "#F87171"
       },
       {
         id: "t4",
         labelAr: "D: التقييم العصبي",
         titleEn: "D - Disability: Neurological Status",
-        descIq: "الخطوة الرابعة تقييم الحالة العصبية السريعة ودرجة الوعي واستجابة الحدقتين.",
+        descIq: "الخطوة الرابعة تقييم الحالة العصبية للدماغ وجذع الدماغ واستجابة حدقة العين للضوء.",
         syncKeywords: ["Disability", "neurological"],
-        posPct: { x: 50, y: 50 },
+        posPct: { x: 31, y: 70 },
         color: "#A78BFA"
       },
       {
         id: "t5",
         labelAr: "E: التعريض الكامل للجسم",
         titleEn: "E - Exposure: Completely Undress Patient",
-        descIq: "الخطوة الخامسة نزع الملابس بالكامل وفحص باقي أجزاء الجسم بحثاً عن إصابات مخفية.",
+        descIq: "الخطوة الخامسة نزع الملابس بالكامل وفحص كامل الجسم بحثاً عن إصابات مخفية.",
         syncKeywords: ["Exposure", "completely undress"],
-        posPct: { x: 78, y: 72 },
+        posPct: { x: 67, y: 73 },
         color: "#FBBF24"
       }
     ],
@@ -280,10 +283,10 @@ const TOPIC_STUDIOS = {
         labelAr: "1. فلسفة ATLS الثلاثية (50+ دولة)",
         badgeEn: "ATLS · Primary -> Secondary -> Definitive",
         duration: 8,
-        focus: { cx: 0.62, cy: 0.56, scale: 1.05 },
+        focus: { cx: 0.50, cy: 0.50, scale: 1.04 },
         highlightTargetId: "t1",
         defaultParam: 15,
-        seeIq: "نظرة شاملة لردهة الإنعاش تُظهر المسار الكامل من الرأس حتى الأطراف وأجهزة المراقبة.",
+        seeIq: "نظرة شاملة للخطوات الخمس المتتابعة A ثم B ثم C في الأعلى تليها D و E في الأسفل لتجسيد المسح الأولي والإنعاش المتزامن.",
         whyIq: "أسست كلية الجراحين الأمريكية نظام ATLS المطبق بأكثر من 50 دولة لتقييم المصاب وعلاج ما يقتله أولاً ثم المسح الثانوي ثم العلاج النهائي.",
         tipIq: "الخطوات الثلاث لـ ATLS: Primary survey مع إنعاش متزامن ثم Secondary survey ثم Definitive care",
         tipEn: "Primary survey (treat what kills) -> Secondary survey -> Definitive care plan."
@@ -293,10 +296,10 @@ const TOPIC_STUDIOS = {
         labelAr: "2. خطوة A (الهواء والعنق) ثم B (التنفس)",
         badgeEn: "Step A: Airway+C-Spine · Step B: Breathing",
         duration: 8,
-        focus: { cx: 0.56, cy: 0.64, scale: 1.38 },
+        focus: { cx: 0.34, cy: 0.30, scale: 1.46 },
         highlightTargetId: "t2",
         defaultParam: 30,
-        seeIq: "تقريب مباشر على الطوق العنقي ومجرى الهواء عند الرقبة يتصلان بسهم نبضي مع جدار الصدر.",
+        seeIq: "التركيز على الطوق العنقي ومجرى الهواء الفيروزي المفتوح (A) ينساب مباشرة نحو الرئتين المضيئتين والقصبات (B).",
         whyIq: "انسداد مجرى الهواء يقتل المصاب خلال دقائق لذا نؤمن الهواء مع حماية العنق أولاً ثم نتحقق من كفاءة التهوية في الرئتين.",
         tipIq: "حرف A يشمل Airway maintenance AND cervical spine protection معاً وليس الهواء وحده",
         tipEn: "A: Airway maintenance & C-spine protection | B: Breathing and ventilation."
@@ -306,10 +309,10 @@ const TOPIC_STUDIOS = {
         labelAr: "3. خطوة C (الدورة الدموية وإيقاف النزف)",
         badgeEn: "Step C: Circulation with Hemorrhage Control",
         duration: 8,
-        focus: { cx: 0.78, cy: 0.50, scale: 1.32 },
+        focus: { cx: 0.82, cy: 0.31, scale: 1.56 },
         highlightTargetId: "t3",
         defaultParam: 52,
-        seeIq: "تركيز الكاميرا على مضخات الحقن الوريدي وشاشة النبض والضغط المتصلة بالمريض.",
+        seeIq: "تكبير على القلب والأوعية الكبرى وبؤرة النزف الحمراء المتحكم بها مع كيس السوائل الوريدي المتصل بها.",
         whyIq: "بعد ضمان وصول الأوكسجين للرئتين يصبح النزف وهبوط الدورة الدموية الخطر القاتل التالي الذي يستلزم الإيقاف والتعويض.",
         tipIq: "حرف C يعني Circulation with hemorrhage control وهو الأولوية الثالثة بالمسح الأولي",
         tipEn: "C: Circulation with hemorrhage control."
@@ -319,10 +322,10 @@ const TOPIC_STUDIOS = {
         labelAr: "4. خطوة D (الأعصاب) ثم E (التعريض الكامل)",
         badgeEn: "Step D: Disability · Step E: Exposure",
         duration: 8,
-        focus: { cx: 0.64, cy: 0.62, scale: 1.20 },
+        focus: { cx: 0.50, cy: 0.72, scale: 1.42 },
         highlightTargetId: "t5",
         defaultParam: 88,
-        seeIq: "مسار متجه يربط الدماغ والرأس (D) بفحص كامل الجسم بعد نزع الملابس (E) لاكتشاف أي إصابة مخفية.",
+        seeIq: "تركيز على الدماغ البنفسجي وشعاع فحص الحدقة (D) متصلاً بالفحص الجسدي الكامل دون ملابس تحت المسح الذهبي (E).",
         whyIq: "تقييم الوعي العصبي يكشف أذية الدماغ المبكرة بينما التعريض الكامل يمنع تفويت طعنات أو كسور مغطاة بالثياب.",
         tipIq: "D = Disability (neurological status) | E = Exposure (completely undress the patient)",
         tipEn: "D: Disability (neurological status) | E: Exposure (completely undress and assess)."
@@ -330,60 +333,65 @@ const TOPIC_STUDIOS = {
     ],
     drawOverlay(ctx, vw, vh, t, st, toPx, h2) {
       const pts = [
-        toPx(0.52, 0.66),
-        toPx(0.64, 0.74),
-        toPx(0.85, 0.45),
-        toPx(0.50, 0.50),
-        toPx(0.78, 0.72)
+        toPx(0.18, 0.34),
+        toPx(0.50, 0.29),
+        toPx(0.83, 0.31),
+        toPx(0.31, 0.70),
+        toPx(0.67, 0.73)
       ];
-      h2.drawFlowTrack(ctx, pts, t, "#2DD4BF", { width: 2.5, pulseCount: 2, showTip: true });
       if (st.scenarioIdx === 0) {
-        h2.drawFocusAperture(ctx, { x: 0.64, y: 0.58 }, 0.34, 0.28);
-        const cp = toPx(0.64, 0.34);
-        h2.drawCanvasPill(ctx, cp.x, cp.y, "Primary -> Secondary -> Definitive (ATLS)", "#2DD4BF");
+        h2.drawFocusAperture(ctx, { x: 0.50, y: 0.50 }, 0.46);
+        const stepIdx = Math.min(4, Math.floor(t * 5));
+        const stepCols = ["#2DD4BF", "#38BDF8", "#F87171", "#A78BFA", "#FBBF24"];
+        const stepTags = ["A · Airway & C-Spine", "B · Breathing", "C · Circulation", "D · Disability", "E · Exposure"];
+        h2.drawShockRings(ctx, pts[stepIdx].x, pts[stepIdx].y, t, 36, stepCols[stepIdx]);
+        const cp = toPx(0.50, 0.10);
+        h2.drawCanvasPill(ctx, cp.x, cp.y, stepTags[stepIdx], stepCols[stepIdx]);
       } else if (st.scenarioIdx === 1) {
-        h2.drawFocusAperture(ctx, { x: 0.58, y: 0.68 }, 0.22, 0.36);
-        h2.drawShockRings(ctx, pts[0].x, pts[0].y, t, 38, "#2DD4BF");
-        h2.drawShockRings(ctx, pts[1].x, pts[1].y, t, 38, "#38BDF8");
-        h2.drawCanvasPill(ctx, pts[0].x, pts[0].y - 44, "A: Airway + C-Spine -> B: Breathing", "#2DD4BF");
+        h2.drawFocusAperture(ctx, { x: 0.34, y: 0.30 }, 0.29, 0.10);
+        h2.drawFlowTrack(ctx, [pts[0], pts[1]], t, "#2DD4BF", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, pts[0].x, pts[0].y, t, 34, "#2DD4BF");
+        h2.drawShockRings(ctx, pts[1].x, pts[1].y, t, 36, "#38BDF8");
+        h2.drawCanvasPill(ctx, toPx(0.34, 0.12).x, toPx(0.34, 0.12).y, "A: Airway + C-Spine -> B: Breathing", "#2DD4BF");
       } else if (st.scenarioIdx === 2) {
-        h2.drawFocusAperture(ctx, { x: 0.84, y: 0.48 }, 0.22, 0.38);
-        h2.drawShockRings(ctx, pts[2].x, pts[2].y, t, 46, "#F87171");
-        h2.drawCanvasPill(ctx, pts[2].x - 36, pts[2].y + 44, "C: Circulation + Hemorrhage Control", "#F87171");
+        h2.drawFocusAperture(ctx, { x: 0.82, y: 0.31 }, 0.20, 0.10);
+        h2.drawFlowTrack(ctx, [toPx(0.93, 0.19), pts[2]], t, "#F87171", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, pts[2].x, pts[2].y, t, 42, "#F87171");
+        h2.drawCanvasPill(ctx, pts[2].x - 24, pts[2].y + 44, "C: Circulation + Hemorrhage Control", "#F87171");
       } else {
-        h2.drawFocusAperture(ctx, { x: 0.64, y: 0.60 }, 0.26, 0.36);
+        h2.drawFocusAperture(ctx, { x: 0.50, y: 0.72 }, 0.30, 0.10);
+        h2.drawFlowTrack(ctx, [pts[3], pts[4]], t, "#A78BFA", { width: 2.8, pulseCount: 2, showTip: true });
         h2.drawShockRings(ctx, pts[3].x, pts[3].y, t, 36, "#A78BFA");
-        h2.drawShockRings(ctx, pts[4].x, pts[4].y, t, 40, "#FBBF24");
-        h2.drawCanvasPill(ctx, pts[4].x - 20, pts[4].y - 44, "D: Neurological -> E: Full Exposure", "#FBBF24");
+        h2.drawShockRings(ctx, pts[4].x, pts[4].y, t, 38, "#FBBF24");
+        h2.drawCanvasPill(ctx, toPx(0.50, 0.53).x, toPx(0.50, 0.53).y, "D: Neurological -> E: Full Exposure", "#FBBF24");
       }
     }
   },
 
   "p2-t1": {
     simId: "p2-cspine-sim",
-    imageUrl: IMG_CSPINE_CLINICAL,
+    imageUrl: IMG_CSPINE_QUAD,
     xrayImageUrl: IMG_CSPINE_XRAY,
-    extraImages: { xray: IMG_CSPINE_XRAY },
     supportsXray: true,
-    imageAlt: "Neutral cervical spine collar stabilization on spinal board paired with real lateral cervical spine radiograph showing C1-C7 plus T1",
+    imageAlt: "Four-quadrant dark-navy 3D medical illustration: top-left showing neutral semirigid cervical collar on spinal board with frequent reassessment hands, top-right showing lateral cervical spine radiograph displaying C1-C7 plus T1, bottom-left showing unobstructed cerebral oxygenation vs hypercarbia threat, and bottom-right comparing conscious upright patient vs unconscious supine airway obstruction with blood mucus and swelling",
     hudTitleAr: "إعادة التقييم (F) وتثبيت العنق وأشعة C1–C7 + T1 ومستوى الوعي",
     hudBadgeEn: "F: Reassessment · Neutral Collar · C1-C7 + T1 · Consciousness",
     interactiveParam: {
-      labelAr: "المقارنة بين التثبيت السريري والأشعة الجانبية الحقيقية C1-C7+T1:",
-      minLabel: "تثبيت سريري",
-      maxLabel: "أشعة C1-C7+T1",
+      labelAr: "المقارنة بين التثبيت السريري وفحص C1-C7+T1 ومستوى الوعي:",
+      minLabel: "طوق ولوح F",
+      maxLabel: "وعي و C1-C7+T1",
       defaultVal: 18,
       formatReadout: (v) => {
-        if (v >= 55) return { text: "أشعة حقيقية: C1-C7 + T1 مرئية بالكامل ✓", tone: "ok" };
-        if (v >= 32) return { text: "تطابق سريري وشعاعي للعمود العنقي", tone: "info" };
-        return { text: "Semirigid Collar + Neutral Position", tone: "ok" };
+        if (v >= 68) return { text: "هبوط الوعي: دم ومخاط وتورم يسد مجرى الهواء!", tone: "warn" };
+        if (v >= 42) return { text: "شعاعياً: رؤية الفقرات C1-C7 + T1 بالكامل ✓", tone: "ok" };
+        return { text: "Semirigid Collar + Neutral Position + F ✓", tone: "ok" };
       }
     },
     dragGizmo: {
       kind: "line",
-      p0: { x: 0.40, y: 0.56 },
-      p1: { x: 0.58, y: 0.56 },
-      handleLabel: "اسحب سريري ↔ أشعة حقيقية"
+      p0: { x: 0.24, y: 0.26 },
+      p1: { x: 0.76, y: 0.74 },
+      handleLabel: "اسحب مراحل التثبيت والوعي ↔"
     },
     targets: [
       {
@@ -392,7 +400,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Semirigid Cervical Collar (Neutral Position)",
         descIq: "يثبت الرقبة بوضع محايد لأن أي مريض بإصابة وجه أو رأس يُفترض لديه كسر عنق حتى يثبت العكس.",
         syncKeywords: ["semirigid cervical collar", "neutral position"],
-        posPct: { x: 52, y: 54 },
+        posPct: { x: 24, y: 26 },
         color: "#2DD4BF"
       },
       {
@@ -401,7 +409,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Spinal Board & Frequent Reassessment (F)",
         descIq: "لوح صلب يحفظ استقامة العمود الفقري مع إعادة التقييم المتكررة (F) لمنع أذية الحبل الشوكي الكارثية.",
         syncKeywords: ["spinal board", "Frequent Reassessment"],
-        posPct: { x: 41, y: 61 },
+        posPct: { x: 34, y: 20 },
         color: "#FBBF24"
       },
       {
@@ -410,7 +418,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Level of Consciousness & Hypercarbia",
         descIq: "مستوى الوعي هو العامل الأهم لحفظ المجرى مفتوحاً وتفادي نقص الأكسجة وارتفاع CO2 الدماغي الدائم.",
         syncKeywords: ["level of consciousness", "hypercarbia"],
-        posPct: { x: 58, y: 45 },
+        posPct: { x: 86, y: 78 },
         color: "#38BDF8"
       },
       {
@@ -419,7 +427,7 @@ const TOPIC_STUDIOS = {
         titleEn: "All 7 Cervical Vertebrae + T1",
         descIq: "أشعة نفي الكسر لا تُقبل إلا إذا أظهرت الفقرات العنقية السبعة كلها مع الفقرة الصدرية الأولى T1.",
         syncKeywords: ["seven cervical vertebrae", "first thoracic"],
-        posPct: { x: 49, y: 79 },
+        posPct: { x: 75, y: 40 },
         color: "#F472B6"
       }
     ],
@@ -429,11 +437,11 @@ const TOPIC_STUDIOS = {
         labelAr: "1. حرف F والتثبيت بالوضع المحايد (Collar & Board)",
         badgeEn: "F: Frequent Reassessment · Neutral C-Spine",
         duration: 8,
-        focus: { cx: 0.49, cy: 0.56, scale: 1.24 },
+        focus: { cx: 0.25, cy: 0.26, scale: 1.54 },
         highlightTargetId: "t1",
         defaultParam: 14,
         xraySuggested: false,
-        seeIq: "المشهد السريري الحقيقي للطوق العنقي شبه الصلب ولوح التثبيت بينما يعيد الطبيب تقييم المريض باستمرار.",
+        seeIq: "الربع العلوي الأيسر يبين الطوق العنقي شبه الصلب ولوح التثبيت بالوضع المحايد مع يدي الطبيب لإعادة التقييم المتكرر.",
         whyIq: "كل مصاب بالوجه أو الرأس يُفترض أن لديه كسر عنق حتى يثبت العكس لأن أذية الحبل الشوكي كارثية وبذلك نضيف F لإعادة التقييم المتكررة.",
         tipIq: "الفرضية الذهبية: كل إصابة وجه أو رأس = كسر عنق محتمل + تثبيت neutral position بطوق أو spinal board",
         tipEn: "Presume C-spine injury until proven otherwise; immobilize in neutral position."
@@ -443,11 +451,11 @@ const TOPIC_STUDIOS = {
         labelAr: "2. شرط الأشعة الحاسمة: C1–C7 + الصدرية T1",
         badgeEn: "Definitive Radiograph · All 7 Cervical + T1",
         duration: 8,
-        focus: { cx: 0.50, cy: 0.52, scale: 1.06 },
+        focus: { cx: 0.75, cy: 0.27, scale: 1.54 },
         highlightTargetId: "t4",
-        defaultParam: 90,
-        xraySuggested: true,
-        seeIq: "الأشعة الجانبية الحقيقية للعمود الفقري العنقي وتظهر فيها الفقرات من C1 حتى C7 مع الفقرة الصدرية الأولى T1 بوضوح.",
+        defaultParam: 54,
+        xraySuggested: false,
+        seeIq: "الربع العلوي الأيمن يعرض الأشعة الجانبية للعمود العنقي وتظهر فيها الفقرات السبعة من C1 حتى C7 مع الفقرة الصدرية الأولى T1.",
         whyIq: "مفصل C7-T1 أكثر منطقة تختفي خلف الكتفين فإذا لم تظهر T1 بوضوح في الأشعة النهائية لا يجوز فك الطوق العنقي أبداً.",
         tipIq: "مصيدة امتحان: أشعة نفي كسر العنق تتطلب رؤية all 7 cervical vertebrae + 1st thoracic vertebra",
         tipEn: "Definitive radiographs showing all seven cervical vertebrae and the first thoracic vertebra."
@@ -457,11 +465,11 @@ const TOPIC_STUDIOS = {
         labelAr: "3. أكسجة الدماغ ومنع Hypercarbia الدائم",
         badgeEn: "Cerebral Oxygenation · Avoid Hypercarbia",
         duration: 8,
-        focus: { cx: 0.56, cy: 0.44, scale: 1.32 },
+        focus: { cx: 0.25, cy: 0.72, scale: 1.54 },
         highlightTargetId: "t3",
-        defaultParam: 74,
-        xraySuggested: true,
-        seeIq: "مسار الهواء الصاعد داخل الرغامى والبلعوم على الأشعة الجانبية الحقيقية لتأمين الأكسجة ومنع احتباس ثنائي أوكسيد الكربون.",
+        defaultParam: 48,
+        xraySuggested: false,
+        seeIq: "الربع السفلي الأيسر يوضح صعود الهواء المؤكسج الأزرق نحو الدماغ المضاء مقابل بقعة خطر احتباس ثنائي أوكسيد الكربون.",
         whyIq: "إبقاء مجرى الهواء مفتوحاً هو الأولوية القصوى لحفظ الأوكسجين الدماغي ومنع hypercarbia التي قد تسبب تلفاً دماغياً دائماً.",
         tipIq: "هدف المجرى المفتوح: maintain cerebral oxygenation + avoid hypercarbia وتلف الدماغ الدائم",
         tipEn: "Unobstructed airway maintains cerebral oxygenation and avoids hypercarbia & brain impairment."
@@ -471,54 +479,50 @@ const TOPIC_STUDIOS = {
         labelAr: "4. مستوى الوعي: الواعي المنتصب vs شبه/فاقد الوعي",
         badgeEn: "Consciousness Level · Blood, Mucus & Swelling",
         duration: 8,
-        focus: { cx: 0.52, cy: 0.48, scale: 1.32 },
+        focus: { cx: 0.75, cy: 0.73, scale: 1.54 },
         highlightTargetId: "t3",
-        defaultParam: 22,
+        defaultParam: 85,
         xraySuggested: false,
-        seeIq: "تقييم منطقة الوجه والفم والوعي للمريض المثبت على النقالة حيث يتجمع الدم والمخاط والتورم عند هبوط الوعي.",
+        seeIq: "الربع السفلي الأيمن يقارن الواعي المنتصب بمجرى هواء سالك مقابل المستلقي فاقد الوعي الذي ينسد بلعومه بالدم والمخاط والتورم.",
         whyIq: "المريض الواعي المنتصب يحمي هواءه حتى لو تهشم وجهه أما شبه الواعي فينسد هواءه سريعاً بالدم والمخاط وعجز السعال والتورم التدريجي.",
         tipIq: "أهم عامل يتحكم ببقاء مجرى الهواء مفتوحاً هو level of consciousness",
         tipEn: "Most important factor controlling airway patency is level of consciousness."
       }
     ],
     drawOverlay(ctx, vw, vh, t, st, toPx, h2) {
-      if (!st.xrayMode && !st.splitMode) {
-        const xrayAlpha = Math.max(0, Math.min(1, (st.paramVal - 42) / 38));
-        if (xrayAlpha > 0.02) {
-          h2.drawExtraImage(ctx, "xray", xrayAlpha);
-        }
-      }
       if (st.scenarioIdx === 0) {
-        h2.drawFocusAperture(ctx, { x: 0.49, y: 0.56 }, 0.24, 0.32);
-        h2.drawFixedGuide(ctx, toPx(0.41, 0.61), toPx(0.55, 0.52), "Neutral C-Spine Axis + F", "#2DD4BF", true);
-        const colPt = toPx(0.52, 0.54);
-        h2.drawShockRings(ctx, colPt.x, colPt.y, t, 40, "#2DD4BF");
+        h2.drawFocusAperture(ctx, { x: 0.25, y: 0.26 }, 0.24);
+        h2.drawFixedGuide(ctx, toPx(0.14, 0.30), toPx(0.34, 0.22), "Neutral C-Spine + F", "#2DD4BF", true);
+        const colPt = toPx(0.24, 0.26);
+        h2.drawShockRings(ctx, colPt.x, colPt.y, t, 36, "#2DD4BF");
       } else if (st.scenarioIdx === 1) {
-        h2.drawFocusAperture(ctx, { x: 0.50, y: 0.52 }, 0.25, 0.26);
-        h2.drawFixedGuide(ctx, toPx(0.49, 0.18), toPx(0.49, 0.79), "C1 -> C7 + T1 Clearance", "#2DD4BF", true);
-        const t1Pt = toPx(0.49, 0.79);
-        h2.drawShockRings(ctx, t1Pt.x, t1Pt.y, t, 36, "#F472B6");
-        h2.drawCanvasPill(ctx, t1Pt.x + 86, t1Pt.y, "T1 Visible ✓", "#2DD4BF");
+        h2.drawFocusAperture(ctx, { x: 0.75, y: 0.27 }, 0.24);
+        h2.drawFixedGuide(ctx, toPx(0.75, 0.14), toPx(0.75, 0.40), "C1-C7 + T1 Clear", "#F472B6", true);
+        const t1Pt = toPx(0.75, 0.40);
+        h2.drawShockRings(ctx, t1Pt.x, t1Pt.y, t, 34, "#F472B6");
+        h2.drawCanvasPill(ctx, t1Pt.x + 58, t1Pt.y, "T1 Visible ✓", "#2DD4BF");
       } else if (st.scenarioIdx === 2) {
-        h2.drawFocusAperture(ctx, { x: 0.57, y: 0.42 }, 0.24, 0.30);
-        const air = [toPx(0.60, 0.72), toPx(0.58, 0.50), toPx(0.54, 0.22)];
-        h2.drawFlowTrack(ctx, air, t, "#38BDF8", { width: 3, pulseCount: 2, showTip: true });
-        h2.drawCanvasPill(ctx, air[2].x + 28, air[2].y, "Cerebral O2 / Avoid Hypercarbia", "#38BDF8");
+        h2.drawFocusAperture(ctx, { x: 0.25, y: 0.72 }, 0.24);
+        const air = [toPx(0.26, 0.90), toPx(0.27, 0.74), toPx(0.24, 0.62)];
+        h2.drawFlowTrack(ctx, air, t, "#38BDF8", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, air[2].x, air[2].y, t, 32, "#38BDF8");
+        h2.drawCanvasPill(ctx, air[2].x + 28, air[2].y - 36, "Cerebral O2 / Avoid Hypercarbia", "#38BDF8");
       } else {
-        h2.drawFocusAperture(ctx, { x: 0.58, y: 0.56 }, 0.22, 0.36);
-        const phar = toPx(0.58, 0.56);
-        h2.drawShockRings(ctx, phar.x, phar.y, t, 42, "#FBBF24");
-        h2.drawCanvasPill(ctx, phar.x, phar.y - 44, "Low Consciousness = Blood/Mucus/Swelling", "#FBBF24");
+        h2.drawFocusAperture(ctx, { x: 0.75, y: 0.73 }, 0.24);
+        const up = toPx(0.65, 0.68);
+        const sup = toPx(0.86, 0.78);
+        h2.drawShockRings(ctx, up.x, up.y, t, 26, "#2DD4BF");
+        h2.drawShockRings(ctx, sup.x, sup.y, t, 38, "#F87171");
+        h2.drawCanvasPill(ctx, sup.x - 24, sup.y - 44, "Unconscious = Blood/Mucus/Swelling", "#F87171");
       }
     }
   },
 
   "p2-t2": {
     simId: "p2-airway-steps-sim",
-    imageUrl: IMG_NASAL_MANDIBLE,
-    extraImages: { clinical: IMG_CSPINE_CLINICAL },
+    imageUrl: IMG_JAWTHRUST_QUAD,
     supportsXray: false,
-    imageAlt: "Sagittal nasal cavity and anterior skull base anatomy alongside jaw thrust airway maneuver",
+    imageAlt: "Four-quadrant dark-navy 3D medical illustration showing jaw thrust maneuver with fingers behind mandibular angle and thumbs on chin, oral cavity tooth/denture removal and suction, oropharyngeal airway triggering gag reflex, and nasopharyngeal airway contraindicated in anterior skull base fracture",
     hudTitleAr: "الخطوات المتدرجة لفتح مجرى الهواء ومحاذير الأنابيب",
     hudBadgeEn: "Jaw Thrust · Oral Toilet · Gag Reflex · Skull Base Fx",
     interactiveParam: {
@@ -527,15 +531,16 @@ const TOPIC_STUDIOS = {
       maxLabel: "خطر قاعدة الجمجمة",
       defaultVal: 14,
       formatReadout: (v) => {
-        if (v >= 55) return { text: "تحذير: Nasopharyngeal ممنوع بكسر قاعدة الجمجمة", tone: "warn" };
-        if (v >= 30) return { text: "Oral Toilet: إزالة الطقم والأسنان + Suction", tone: "info" };
+        if (v >= 65) return { text: "تحذير: Nasopharyngeal ممنوع بكسر قاعدة الجمجمة", tone: "warn" };
+        if (v >= 40) return { text: "الواعي يرفض OPA/NPA بسبب Gag Reflex", tone: "info" };
+        if (v >= 22) return { text: "Oral Toilet: إزالة الطقم والأسنان + Suction", tone: "info" };
         return { text: "Jaw Thrust: الأصابع خلف زاوية الفك ✓", tone: "ok" };
       }
     },
     dragGizmo: {
       kind: "line",
-      p0: { x: 0.28, y: 0.42 },
-      p1: { x: 0.52, y: 0.42 },
+      p0: { x: 0.24, y: 0.29 },
+      p1: { x: 0.79, y: 0.74 },
       handleLabel: "اسحب Jaw Thrust ↔ قاعدة الجمجمة"
     },
     targets: [
@@ -545,7 +550,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Fingers Behind Angle of Mandible",
         descIq: "في مناورة Jaw thrust توضع الأصابع خلف زاوية الفك السفلي لدفعه للأمام والأعلى بدون ثني العنق.",
         syncKeywords: ["behind the angle", "forwards and upwards"],
-        posPct: { x: 46, y: 74 },
+        posPct: { x: 21, y: 31 },
         color: "#2DD4BF"
       },
       {
@@ -554,7 +559,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Thumbs Down on Chin/Lower Lip",
         descIq: "يضغط الإبهامان لأسفل على الذقن أو الشفة السفلية لفتح الفم مع مراعاة صعوبتها على الواعي المكسور فكه.",
         syncKeywords: ["thumbs push down", "lower lip"],
-        posPct: { x: 31, y: 72 },
+        posPct: { x: 34, y: 36 },
         color: "#38BDF8"
       },
       {
@@ -563,7 +568,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Remove Dentures, Loose Teeth & Suction",
         descIq: "إزالة أطقم الأسنان المكسورة والأسنان المقلوعة أو المخلخلة المعرضة للاستنشاق مع شفط الدم والمخاط.",
         syncKeywords: ["dentures", "avulsed teeth"],
-        posPct: { x: 38, y: 63 },
+        posPct: { x: 75, y: 24 },
         color: "#FBBF24"
       },
       {
@@ -572,7 +577,7 @@ const TOPIC_STUDIOS = {
         titleEn: "Anterior Skull Base Fracture Warning",
         descIq: "إدخال Nasopharyngeal airway ممنوع تماماً عند الشك بكسر قاعدة الجمجمة الأمامية والواعي يرفض الأنابيب بسبب gag reflex.",
         syncKeywords: ["Nasopharyngeal airways", "anterior skull base"],
-        posPct: { x: 45, y: 26 },
+        posPct: { x: 79, y: 74 },
         color: "#F87171"
       }
     ],
@@ -582,10 +587,10 @@ const TOPIC_STUDIOS = {
         labelAr: "1. مناورة Chin Lift و Jaw Thrust الميكانيكية",
         badgeEn: "Fingers Behind Angle · Thumbs on Chin/Lip",
         duration: 8,
-        focus: { cx: 0.49, cy: 0.56, scale: 1.45 },
+        focus: { cx: 0.25, cy: 0.27, scale: 1.54 },
         highlightTargetId: "t1",
         defaultParam: 12,
-        seeIq: "يد الطبيب خلف زاوية الفك السفلي تدفعه للأمام والأعلى بينما الإبهامان يضغطان لأسفل على الذقن والشفة السفلية لفتح الفم.",
+        seeIq: "الربع العلوي الأيسر يوضح الأصابع خلف زاوية الفك السفلي تدفعه للأمام والأعلى بينما الإبهامان يضغطان الذقن والشفة السفلية للأسفل.",
         whyIq: "ترفع هذه المناورة اللسان بعيداً عن البلعوم دون تحريك الرقبة المشتبه بكسرها رغم صعوبة تطبيقها على مريض واعٍ لديه كسر فك.",
         tipIq: "الخطوة 1: أصابعك خلف زاوية الفك للدفع للأمام والأعلى وإبهاماك يضغطان الذقن للأسفل",
         tipEn: "Fingers behind angle of mandible push forwards & upwards; thumbs push down on chin/lower lip."
@@ -595,10 +600,10 @@ const TOPIC_STUDIOS = {
         labelAr: "2. تنظيف الفم (أطقم الأسنان والشفط Suction)",
         badgeEn: "Oral Toilet · Dentures · Avulsed Teeth · Suction",
         duration: 8,
-        focus: { cx: 0.36, cy: 0.64, scale: 1.48 },
+        focus: { cx: 0.75, cy: 0.25, scale: 1.54 },
         highlightTargetId: "t3",
-        defaultParam: 38,
-        seeIq: "تكبير داخل التجويف الفموي على الأسنان والشفط لتخليصه من كسر الطقم والأسنان السائبة والدم والمخاط.",
+        defaultParam: 30,
+        seeIq: "الربع العلوي الأيمن يكشف كسور أطقم الأسنان والأسنان السائبة المقلوعة مع أنبوب الشفط الذي ينظف الدم والمخاط.",
         whyIq: "أي سن مقلوع أو طقم مكسور قد يستنشقه المصاب نحو القصبات ويسبب اختناقاً إضافياً لذلك ننظف الفم قبل إدخال أي أنبوب.",
         tipIq: "أول ما تفحص الفم: أزل dentures والأسنان المقلوعة أو المخلخلة جداً ثم suction للإفرازات والدم",
         tipEn: "Remove broken dentures, avulsed/mobile teeth + suction secretions, blood and mucus."
@@ -608,10 +613,10 @@ const TOPIC_STUDIOS = {
         labelAr: "3. أنبوب Oropharyngeal ورفض الواعي (Gag Reflex)",
         badgeEn: "OPA / NPA Tolerance · Gag Reflex in Conscious",
         duration: 8,
-        focus: { cx: 0.44, cy: 0.54, scale: 1.38 },
+        focus: { cx: 0.26, cy: 0.72, scale: 1.54 },
         highlightTargetId: "t2",
-        defaultParam: 48,
-        seeIq: "مسار أنبوب فموي من الشفتين حتى قاعدة اللسان لتحفيز منعكس التهوع عند المريض الصاحي.",
+        defaultParam: 50,
+        seeIq: "الربع السفلي الأيسر يظهر أنبوب مجرى الهواء الفموي وموجات منعكس التقيؤ الذهبية والبنفسجية في البلعوم عند المريض الواعي.",
         whyIq: "المرضى الواعون لا يتحملون أو يرفضون أنابيب الفم والأنف لأنها تحفز gag reflex وقد تثير القيء والاستنشاق.",
         tipIq: "الـ OPA والـ NPA لا يتحملهما المريض الواعي أبداً بسبب تحفيز gag reflex",
         tipEn: "Oropharyngeal or nasopharyngeal airways are not well tolerated by conscious patients (gag reflex)."
@@ -621,46 +626,45 @@ const TOPIC_STUDIOS = {
         labelAr: "4. منع Nasopharyngeal في كسر قاعدة الجمجمة",
         badgeEn: "Contraindicated in Anterior Skull Base Fx",
         duration: 8,
-        focus: { cx: 0.44, cy: 0.34, scale: 1.32 },
+        focus: { cx: 0.75, cy: 0.73, scale: 1.54 },
         highlightTargetId: "t4",
         defaultParam: 88,
-        seeIq: "المقطع السهمي للرأس يكشف سقف الأنف الملاصق تماماً لقاعدة الجمجمة الأمامية وأنسجة الدماغ فوقه.",
+        seeIq: "الربع السفلي الأيمن يبرز كسر قاعدة الجمجمة الأمامية الأحمر وتوقف الأنبوب الأنفي عند نقطة الخطر أسفل سقف الأنف.",
         whyIq: "دفع الأنبوب الأنفي في مريض يشتبه بكسر قاعدة الجمجمة الأمامية قد يخرق السقف المكسور ويدخل إلى داخل الجمجمة.",
         tipIq: "حفظ حديدي للامتحان: Nasopharyngeal airway ممنوع مع anterior skull base fractures",
         tipEn: "Nasopharyngeal airways are contraindicated if anterior skull base fractures are possible."
       }
     ],
     drawOverlay(ctx, vw, vh, t, st, toPx, h2) {
-      const clinAlpha = Math.max(0, Math.min(1, (36 - st.paramVal) / 28));
-      if (clinAlpha > 0.02) {
-        h2.drawExtraImage(ctx, "clinical", clinAlpha);
-      }
       if (st.scenarioIdx === 0) {
-        h2.drawFocusAperture(ctx, { x: 0.49, y: 0.56 }, 0.2, 0.32);
-        const ang = toPx(0.44, 0.59);
-        const fwd = toPx(0.51, 0.51);
-        h2.drawFlowTrack(ctx, [ang, fwd], t, "#2DD4BF", { width: 3, pulseCount: 2, showTip: true });
-        h2.drawCanvasPill(ctx, ang.x - 10, ang.y + 34, "Jaw Thrust: Forwards & Upwards", "#2DD4BF");
+        h2.drawFocusAperture(ctx, { x: 0.25, y: 0.27 }, 0.24);
+        const ang = toPx(0.21, 0.31);
+        const fwd = toPx(0.30, 0.23);
+        const chin = toPx(0.34, 0.36);
+        h2.drawFlowTrack(ctx, [ang, fwd], t, "#2DD4BF", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, ang.x, ang.y, t, 30, "#2DD4BF");
+        h2.drawShockRings(ctx, chin.x, chin.y, t, 24, "#38BDF8");
+        h2.drawCanvasPill(ctx, fwd.x, fwd.y - 34, "Jaw Thrust: Forwards & Upwards", "#2DD4BF");
       } else if (st.scenarioIdx === 1) {
-        h2.drawFocusAperture(ctx, { x: 0.36, y: 0.64 }, 0.20, 0.34);
-        const oral = toPx(0.38, 0.63);
-        h2.drawFlowTrack(ctx, [oral, toPx(0.24, 0.64)], t, "#FBBF24", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawFocusAperture(ctx, { x: 0.75, y: 0.25 }, 0.24);
+        const oral = toPx(0.75, 0.24);
+        h2.drawFlowTrack(ctx, [oral, toPx(0.84, 0.36)], t, "#FBBF24", { width: 2.8, pulseCount: 2, showTip: true });
         h2.drawShockRings(ctx, oral.x, oral.y, t, 36, "#FBBF24");
-        h2.drawCanvasPill(ctx, oral.x + 12, oral.y - 40, "Remove Teeth/Dentures + Suction", "#FBBF24");
+        h2.drawCanvasPill(ctx, oral.x, oral.y - 42, "Remove Teeth/Dentures + Suction", "#FBBF24");
       } else if (st.scenarioIdx === 2) {
-        h2.drawFocusAperture(ctx, { x: 0.44, y: 0.56 }, 0.22, 0.34);
-        const lip = toPx(0.29, 0.60);
-        const gag = toPx(0.55, 0.56);
-        h2.drawFlowTrack(ctx, [lip, toPx(0.42, 0.56), gag], t, "#38BDF8", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawFocusAperture(ctx, { x: 0.26, y: 0.72 }, 0.24);
+        const lip = toPx(0.37, 0.67);
+        const gag = toPx(0.25, 0.69);
+        h2.drawFlowTrack(ctx, [lip, toPx(0.30, 0.64), gag], t, "#A78BFA", { width: 2.8, pulseCount: 2, showTip: true });
         h2.drawShockRings(ctx, gag.x, gag.y, t, 38, "#F87171");
-        h2.drawCanvasPill(ctx, gag.x, gag.y - 40, "Gag Reflex in Conscious Patient!", "#38BDF8");
+        h2.drawCanvasPill(ctx, gag.x + 18, gag.y - 42, "Gag Reflex in Conscious Patient!", "#38BDF8");
       } else {
-        h2.drawFocusAperture(ctx, { x: 0.43, y: 0.30 }, 0.22, 0.34);
-        const noseIn = toPx(0.28, 0.40);
-        const skullBase = toPx(0.45, 0.26);
-        h2.drawFlowTrack(ctx, [noseIn, skullBase], t, "#F87171", { width: 2.8, pulseCount: 2, showTip: true, dashed: true });
-        h2.drawShockRings(ctx, skullBase.x, skullBase.y, t, 40, "#F87171");
-        h2.drawCanvasPill(ctx, skullBase.x + 36, skullBase.y - 28, "Contraindicated: Skull Base Fx!", "#F87171");
+        h2.drawFocusAperture(ctx, { x: 0.75, y: 0.73 }, 0.24);
+        const noseIn = toPx(0.89, 0.77);
+        const stopPt = toPx(0.79, 0.74);
+        h2.drawFlowTrack(ctx, [noseIn, stopPt], t, "#F87171", { width: 2.8, pulseCount: 2, showTip: true, dashed: true });
+        h2.drawShockRings(ctx, stopPt.x, stopPt.y, t, 38, "#F87171");
+        h2.drawCanvasPill(ctx, stopPt.x - 16, stopPt.y - 42, "Contraindicated: Skull Base Fx!", "#F87171");
       }
     }
   },
@@ -2456,9 +2460,9 @@ const TOPIC_STUDIOS = {
 
   "p9-t1": {
     simId: "p9-trimodal-sim",
-    imageUrl: IMG_CHEST_TRAUMA,
+    imageUrl: IMG_TRIMODAL_PEAKS,
     supportsXray: false,
-    imageAlt: "Heart, great vessels, and thoracic-abdominal junction overlaid with the trimodal trauma mortality curve",
+    imageAlt: "Four-quadrant dark-navy 3D anatomical illustration: top-left showing endotracheal airway intubation and emergency splenectomy clamping prior to transfer, top-right showing Peak 1 immediate severe brain heart and great vessel trauma, bottom-left showing Peak 2 Golden Hour airway compromise hemorrhage and head injury resuscitation, and bottom-right showing Peak 3 late sepsis and multi-organ failure across lungs liver and kidneys",
     hudTitleAr: "الجراحة المنقذة قبل النقل وقمم الوفيات الثلاثية",
     hudBadgeEn: "Airway/Splenectomy · Peak 1 (Sec/Min) · Peak 2 (Golden Hr) · Peak 3 (Days/Wks)",
     interactiveParam: {
@@ -2474,45 +2478,45 @@ const TOPIC_STUDIOS = {
     },
     dragGizmo: {
       kind: "line",
-      p0: { x: 0.20, y: 0.84 },
-      p1: { x: 0.80, y: 0.84 },
+      p0: { x: 0.16, y: 0.50 },
+      p1: { x: 0.84, y: 0.50 },
       handleLabel: "اسحب قمم الوفيات ↔"
     },
     targets: [
       {
         id: "t1",
-        labelAr: "القمة 1: القلب والأوعية الكبرى",
-        titleEn: "First Peak (Seconds or Minutes)",
-        descIq: "إصابات بالغة جداً بالدماغ والقلب والأوعية الكبرى مثل الأبهر وتقع خلال ثوانٍ أو دقائق من الحادث.",
-        syncKeywords: ["first peak", "heart and great vessels"],
-        posPct: { x: 50, y: 42 },
-        color: "#F87171"
+        labelAr: "تأمين الهواء و Splenectomy",
+        titleEn: "Airway Intubation & Life-Saving Splenectomy",
+        descIq: "تأمين مجرى الهواء والتنبيب عند اللزوم وقد تُجرى جراحة منقذة للحياة مثل استئصال الطحال قبل النقل.",
+        syncKeywords: ["airway should be secured", "splenectomy"],
+        posPct: { x: 37, y: 29 },
+        color: "#38BDF8"
       },
       {
         id: "t2",
+        labelAr: "القمة 1: الدماغ والقلب والأوعية الكبرى",
+        titleEn: "First Peak (Seconds or Minutes)",
+        descIq: "إصابات بالغة جداً بالدماغ والقلب والأوعية الكبرى وتقع خلال ثوانٍ أو دقائق من الحادث.",
+        syncKeywords: ["first peak", "heart and great vessels"],
+        posPct: { x: 84, y: 31 },
+        color: "#F87171"
+      },
+      {
+        id: "t3",
         labelAr: "القمة 2: الساعة الذهبية",
         titleEn: "Second Peak (Minutes to 1+ Hours)",
         descIq: "تحدث بسبب انسداد مجرى الهواء أو النزف أو إصابة الرأس وتُنقذ بالتقييم السريع والإنعاش في الساعة الذهبية.",
         syncKeywords: ["second peak", "golden hour"],
-        posPct: { x: 38, y: 54 },
+        posPct: { x: 36, y: 69 },
         color: "#2DD4BF"
-      },
-      {
-        id: "t3",
-        labelAr: "تأمين الهواء و Splenectomy",
-        titleEn: "Airway Intubation & Life-Saving Surgery",
-        descIq: "تأمين مجرى الهواء والتنبيب عند اللزوم وقد تجرى جراحة منقذة للحياة مثل splenectomy قبل النقل.",
-        syncKeywords: ["airway should be secured", "splenectomy"],
-        posPct: { x: 58, y: 72 },
-        color: "#38BDF8"
       },
       {
         id: "t4",
         labelAr: "القمة 3: الإنتان وفشل الأعضاء",
         titleEn: "Third Peak (Days to Weeks: Sepsis/MOF)",
-        descIq: "تحدث القمة الثالثة بعد أيام إلى أسابيع من الحادث بسبب sepsis أو فشل الأعضاء المتعدد.",
+        descIq: "تحدث القمة الثالثة بعد أيام إلى أسابيع من الحادث بسبب sepsis أو فشل الأعضاء المتعدد في الرئة والكبد والكلى.",
         syncKeywords: ["third peak", "sepsis"],
-        posPct: { x: 76, y: 78 },
+        posPct: { x: 66, y: 72 },
         color: "#FBBF24"
       }
     ],
@@ -2522,11 +2526,11 @@ const TOPIC_STUDIOS = {
         labelAr: "1. تأمين الهواء والجراحة المنقذة (Splenectomy)",
         badgeEn: "Intubate if Needed · Life-Saving Surgery Prior to Transfer",
         duration: 8,
-        focus: { cx: 0.52, cy: 0.58, scale: 1.24 },
-        highlightTargetId: "t3",
-        defaultParam: 55,
-        seeIq: "الربط بين القصبة الهوائية في الأعلى والربع البطني العلوي الأيسر (الطحال) لإبراز الجراحة المنقذة قبل النقل.",
-        whyIq: "يجب تأمين الهواء وتنبيب المصاب إذا لزم وقد يتطلب الأمر عملية منقذة للحياة مثل splenectomy قبل نقله لعلاج إصابات أخرى.",
+        focus: { cx: 0.26, cy: 0.27, scale: 1.54 },
+        highlightTargetId: "t1",
+        defaultParam: 54,
+        seeIq: "الربع العلوي الأيسر يجمع الأنبوب الرغامي المؤمّن في القصبة الهوائية مع ملقط جراحي يوقف نزف الطحال قبل النقل.",
+        whyIq: "يجب تأمين الهواء وتنبيب المصاب إذا لزم وقد يتطلب الأمر جراحة منقذة للحياة مثل splenectomy قبل نقله لعلاج إصابات أخرى.",
         tipIq: "قبل النقل: airway secured & intubated إذا لزم + قد نعمل life-saving surgery مثل splenectomy",
         tipEn: "Airway secured & intubated if needed; life-saving surgery e.g. splenectomy prior to transfer."
       },
@@ -2535,10 +2539,10 @@ const TOPIC_STUDIOS = {
         labelAr: "2. القمة الأولى (ثوانٍ–دقائق): الدماغ والقلب والأوعية",
         badgeEn: "Peak 1 (Seconds/Minutes) · Brain, Heart & Great Vessels",
         duration: 8,
-        focus: { cx: 0.50, cy: 0.44, scale: 1.22 },
-        highlightTargetId: "t1",
+        focus: { cx: 0.75, cy: 0.27, scale: 1.54 },
+        highlightTargetId: "t2",
         defaultParam: 16,
-        seeIq: "تركيز الكاميرا على القلب والأوعية الكبرى داخل الصدر بالتزامن مع توهج القمة الأولى الحادة على المنحنى.",
+        seeIq: "الربع العلوي الأيمن يبرز الإصابة الشديدة الحمراء في الدماغ والقلب والأوعية الكبرى بالتوازي مع القمة الحادة الأولى.",
         whyIq: "الوفيات الفورية في الثواني والدقائق الأولى سببها أذيات قاسية جداً في الدماغ أو القلب أو الأوعية الدموية الكبرى.",
         tipIq: "القمة الأولى (seconds or minutes): إصابات شديدة جداً في brain و heart و great vessels",
         tipEn: "First peak (seconds/minutes): severe injury to brain, heart & great vessels."
@@ -2548,10 +2552,10 @@ const TOPIC_STUDIOS = {
         labelAr: "3. القمة الثانية (دقائق–ساعة+): الساعة الذهبية",
         badgeEn: "Peak 2 (Golden Hour) · Airway · Hemorrhage · Head",
         duration: 8,
-        focus: { cx: 0.46, cy: 0.52, scale: 1.12 },
-        highlightTargetId: "t2",
+        focus: { cx: 0.26, cy: 0.73, scale: 1.54 },
+        highlightTargetId: "t3",
         defaultParam: 48,
-        seeIq: "إضاءة القمة الثانية الوسطى على المنحنى الثلاثي باعتبارها نافذة الإنقاذ الحقيقية بالتقييم السريع والإنعاش.",
+        seeIq: "الربع السفلي الأيسر يوضح فتح مجرى الهواء والسيطرة على النزف وعلاج إصابة الرأس فوق القمة الفيروزية للساعة الذهبية.",
         whyIq: "الوفيات هنا سببها مضاعفات خطيرة غير مكتشفة (انسداد الهواء أو النزف أو إصابة الرأس) وتمنعها الرعاية السريعة بالساعة الذهبية.",
         tipIq: "القمة الثانية (Golden hour): airway compromise + hemorrhage + head injury -> ننقذها بـ ATLS",
         tipEn: "Second peak (minutes to 1+ hr): airway compromise, hemorrhage, head injury; rapid resuscitation."
@@ -2561,60 +2565,51 @@ const TOPIC_STUDIOS = {
         labelAr: "4. القمة الثالثة (أيام–أسابيع): Sepsis وفشل الأعضاء",
         badgeEn: "Peak 3 (Days to Weeks) · Sepsis / Multi-Organ Failure",
         duration: 8,
-        focus: { cx: 0.56, cy: 0.64, scale: 1.14 },
+        focus: { cx: 0.75, cy: 0.73, scale: 1.54 },
         highlightTargetId: "t4",
         defaultParam: 85,
-        seeIq: "انتقال المؤشر الضوئي إلى القمة الثالثة المتأخرة يمين المنحنى الثلاثي مع إظهار تأثيرها الجهازي.",
+        seeIq: "الربع السفلي الأيمن يكشف التهاب وتضرر الرئتين والكبد والكليتين مع القمة الصفراء المتأخرة لتسمم الدم وفشل الأعضاء.",
         whyIq: "الوفيات المتأخرة بعد أيام لأسابيع تنتج غالباً عن التسمم الدموي (sepsis) أو فشل الأعضاء المتعدد في العناية المركزة.",
         tipIq: "القمة الثالثة (days to weeks): سببها sepsis أو multi organs failure",
         tipEn: "Third peak (days to weeks): sepsis or multi organs failure lead to death."
       }
     ],
     drawOverlay(ctx, vw, vh, t, st, toPx, h2) {
-      // Draw Trimodal Mortality 3-Peak Curve Panel
-      const bx = vw * 0.14;
-      const bw = vw * 0.72;
-      const baseY = vh * 0.87;
-      ctx.save();
-      ctx.fillStyle = "rgba(6, 15, 30, 0.84)";
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.roundRect(bx - 14, baseY - 96, bw + 28, 108, 10);
-      ctx.fill();
-      ctx.stroke();
-      ctx.strokeStyle = "#38BDF8";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(bx, baseY);
-      ctx.bezierCurveTo(bx + bw * 0.04, baseY - 78, bx + bw * 0.12, baseY - 78, bx + bw * 0.22, baseY - 12);
-      ctx.bezierCurveTo(bx + bw * 0.34, baseY - 4, bx + bw * 0.42, baseY - 62, bx + bw * 0.50, baseY - 62);
-      ctx.bezierCurveTo(bx + bw * 0.58, baseY - 62, bx + bw * 0.65, baseY - 10, bx + bw * 0.74, baseY - 8);
-      ctx.bezierCurveTo(bx + bw * 0.81, baseY - 38, bx + bw * 0.90, baseY - 38, bx + bw, baseY);
-      ctx.stroke();
-      ctx.restore();
-
-      const p1 = toPx(0.24, 0.71);
-      const p2 = toPx(0.50, 0.74);
-      const p3 = toPx(0.76, 0.79);
       if (st.scenarioIdx === 0) {
-        h2.drawFocusAperture(ctx, { x: 0.54, y: 0.58 }, 0.26, 0.34);
-        const sp = toPx(0.58, 0.72);
-        h2.drawFlowTrack(ctx, [toPx(0.49, 0.22), sp], t, "#38BDF8", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawFocusAperture(ctx, { x: 0.26, y: 0.27 }, 0.24, 0.25);
+        const ett = toPx(0.17, 0.26);
+        const sp = toPx(0.37, 0.29);
+        h2.drawFlowTrack(ctx, [ett, sp], t, "#38BDF8", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, ett.x, ett.y, t, 28, "#38BDF8");
         h2.drawShockRings(ctx, sp.x, sp.y, t, 36, "#38BDF8");
-        h2.drawCanvasPill(ctx, sp.x, sp.y - 40, "Secure Airway + Splenectomy Prior to Transfer", "#38BDF8");
+        h2.drawCanvasPill(ctx, sp.x - 16, sp.y - 44, "Intubated Airway + Splenectomy", "#38BDF8");
       } else if (st.scenarioIdx === 1) {
-        h2.drawFocusAperture(ctx, { x: 0.50, y: 0.42 }, 0.24, 0.34);
-        h2.drawShockRings(ctx, p1.x, p1.y, t, 36, "#F87171");
-        h2.drawCanvasPill(ctx, p1.x + 56, p1.y - 26, "Peak 1 (Sec/Min): Brain / Heart / Great Vessels", "#F87171");
+        h2.drawFocusAperture(ctx, { x: 0.75, y: 0.27 }, 0.24, 0.25);
+        const br = toPx(0.65, 0.19);
+        const hv = toPx(0.84, 0.31);
+        const pk1 = toPx(0.63, 0.35);
+        h2.drawFlowTrack(ctx, [br, pk1], t, "#F87171", { width: 2.6, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, br.x, br.y, t, 32, "#F87171");
+        h2.drawShockRings(ctx, hv.x, hv.y, t, 38, "#F87171");
+        h2.drawCanvasPill(ctx, hv.x - 24, hv.y - 46, "Peak 1 (Sec/Min): Brain & Great Vessels", "#F87171");
       } else if (st.scenarioIdx === 2) {
-        h2.drawFocusAperture(ctx, { x: 0.46, y: 0.48 }, 0.28, 0.32);
-        h2.drawShockRings(ctx, p2.x, p2.y, t, 38, "#2DD4BF");
-        h2.drawCanvasPill(ctx, p2.x, p2.y - 28, "Peak 2 (Golden Hour): ATLS Saves Lives ✓", "#2DD4BF");
+        h2.drawFocusAperture(ctx, { x: 0.26, y: 0.73 }, 0.24, 0.25);
+        const aw = toPx(0.17, 0.67);
+        const hd = toPx(0.36, 0.69);
+        const pk2 = toPx(0.37, 0.87);
+        h2.drawFlowTrack(ctx, [aw, hd, pk2], t, "#2DD4BF", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, aw.x, aw.y, t, 28, "#2DD4BF");
+        h2.drawShockRings(ctx, hd.x, hd.y, t, 36, "#2DD4BF");
+        h2.drawCanvasPill(ctx, hd.x - 14, hd.y - 44, "Peak 2 (Golden Hour): ATLS Resuscitation ✓", "#2DD4BF");
       } else {
-        h2.drawFocusAperture(ctx, { x: 0.56, y: 0.70 }, 0.24, 0.34);
-        h2.drawShockRings(ctx, p3.x, p3.y, t, 36, "#FBBF24");
-        h2.drawCanvasPill(ctx, p3.x - 52, p3.y - 28, "Peak 3 (Days/Wks): Sepsis / Multi-Organ Failure", "#FBBF24");
+        h2.drawFocusAperture(ctx, { x: 0.75, y: 0.73 }, 0.24, 0.25);
+        const mof = toPx(0.66, 0.72);
+        const lk = toPx(0.83, 0.76);
+        const pk3 = toPx(0.83, 0.88);
+        h2.drawFlowTrack(ctx, [mof, lk, pk3], t, "#FBBF24", { width: 2.8, pulseCount: 2, showTip: true });
+        h2.drawShockRings(ctx, mof.x, mof.y, t, 38, "#FBBF24");
+        h2.drawShockRings(ctx, lk.x, lk.y, t, 30, "#FBBF24");
+        h2.drawCanvasPill(ctx, mof.x + 12, mof.y - 46, "Peak 3 (Days/Wks): Sepsis & Multi-Organ", "#FBBF24");
       }
     }
   },
